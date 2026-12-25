@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Anatomi Rumah Tinggal 2 Lantai</title>
+<meta name="claude:search" content="Website belajar interaktif berbahasa Indonesia tentang anatomi rumah tinggal 2 lantai beton bertulang. Halaman depan memutar video penjelasan bernarasi. Pengunjung menjelajahi model 3D, memotong dan mengurai bangunan, mengikuti pembangunan per minggu, membaca denah dan potongan, membuka set gambar A3 berisi 21 lembar beserta berkas PDF dan CAD, menghitung beban dan telapak pondasi, mempelajari kerusakan, menyusun jadwal Gantt dengan lintasan kritis, dan memantau kurva S. Mirip model anatomi 3D, 4D BIM, time schedule proyek, CPM, S-curve.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a20);--ink:light-dark(#14262d,#e6eef0);--soft:light-dark(#51656d,#a3b6bd);--line:light-dark(#d5dfe2,#28414b);--tint:light-dark(#eaf3f5,#142a33);--head:light-dark(#0e4a5c,#0a313e);--air:light-dark(#176f8c,#5dbbd8);--clay:light-dark(#b8401c,#ff8d5e);--sky:light-dark(#c9dfe8,#12303c);--room:light-dark(#f4eee0,#24383f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0 0 12px;text-wrap:balance}
+h2{font-size:30px}h3{font-size:19px}p{margin:0 0 12px;max-width:70ch}
+button,select,input{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer}
+button:hover{border-color:var(--air)}button.on,button.main{background:var(--head);border-color:var(--head);color:#fff}
+button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+input[type=range]{width:100%;height:32px;accent-color:var(--air)}label{display:block;font-weight:500}output,.num{font-family:"JetBrains Mono",monospace;font-size:.94em}
+input[type=date],input[type=number],input[type=text],select{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.scroll{overflow-x:auto}.scroll>*{flex:none}
+.soft{color:var(--soft);font-size:14px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--head);color:#fff;display:flex;align-items:center;gap:20px;padding:0 20px;position:sticky;top:0;z-index:9}
+header h1{font:700 18px "Space Grotesk",sans-serif;flex:none;margin:0}
+nav{display:flex;gap:2px}nav a{color:#fff;text-decoration:none;padding:16px 11px 13px;border-bottom:3px solid transparent;font-weight:500;font-size:15px;opacity:.8}
+nav a:hover{opacity:1}nav a.on{opacity:1;border-color:#fff}
+#tiga{display:grid;grid-template-columns:minmax(0,1fr) 390px;height:calc(100dvh - 56px);min-height:520px}
+#stage{position:relative;background:var(--sky);overflow:hidden}#stage canvas{display:block;position:absolute;inset:0;touch-action:none}
+#wait{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:20px}
+#panel{overflow-y:auto;padding:26px 24px;border-left:1px solid var(--line)}
+@media(max-width:860px){header{display:block;padding:8px 0 0}header h1{padding:0 16px}nav a{padding:10px 12px 9px}
+#tiga{display:block;height:auto}#stage{height:46vh;min-height:300px;position:sticky;top:78px;z-index:2}#panel{border:0;padding:20px 16px;min-height:50vh}}
+.list{list-style:none;margin:0 0 16px;padding:0}.list button{width:100%;text-align:left;border:0;border-radius:6px;display:flex;gap:10px;align-items:center;padding:6px 8px}
+.list button:hover,.list button.on{background:var(--tint);color:var(--ink)}.list i{width:16px;height:16px;border-radius:4px;flex:none}
+.list h3{font-size:15px;margin:14px 8px 4px;color:var(--soft)}
+dl{margin:0 0 14px}dt{font-weight:600;margin-top:10px}dd{margin:2px 0 0}
+#info{background:var(--tint);border-radius:10px;padding:16px;margin-bottom:18px}#info h2{font-size:24px;margin-bottom:2px}
+.step{display:flex;gap:4px;margin-bottom:16px}.step button{flex:1;padding:0;min-height:44px;border:0;background:none;position:relative}.step button::after{content:"";position:absolute;left:0;right:0;top:19px;height:6px;border-radius:3px;background:var(--line)}.step button.done::after{background:var(--air)}.step button.now::after{background:var(--clay)}
+.opt button{display:block;width:100%;text-align:left;margin-bottom:8px}.opt .ok{background:#1d7a4c;border-color:#1d7a4c;color:#fff}.opt .no{background:#a8321f;border-color:#a8321f;color:#fff}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;background:#f0a22e}
+</style>
+<header><h1>Anatomi Rumah 2 Lantai</h1><nav class="scroll" aria-label="Menu">
+<a href="#video">Video</a><a href="#jelajah">Jelajah 3D</a><a href="#bangun">Bangun</a><a href="#denah">Denah</a><a href="#gambar">Gambar A3</a><a href="#beban">Beban</a><a href="#kerusakan">Kerusakan</a><a href="#jadwal">Jadwal</a><a href="#kurva-s">Kurva S</a><a href="#kamus">Kamus</a><a href="#kuis">Kuis</a></nav></header>
+<main>
+<style>
+#depan{background:var(--head);color:#fff}#depan>div{max-width:1400px;margin:auto;padding:28px 20px 40px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px 32px;align-items:start}
+#depan h2{grid-column:1/-1;margin:0;font-size:clamp(32px,3.4vw,42px)}#depan video{display:block;width:100%;aspect-ratio:16/9;background:#092e3a;border-radius:10px}
+#bab{list-style:none;margin:0;padding:0}#bab button{width:100%;display:flex;gap:12px;text-align:left;background:none;border:0;color:#fff;padding:9px 10px;border-radius:6px;min-height:40px;font-size:15px}#bab button:hover{background:rgba(255,255,255,.12)}#bab button.on{background:#fff;color:#0e4a5c;font-weight:600}#bab .num{flex:none;width:2.8em}
+#depan .row{margin:18px 0 0}#depan .row a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:8px;border:1px solid rgba(255,255,255,.6);color:#fff;text-decoration:none;font-weight:500}#depan .row a:first-child{background:#fff;color:#0e4a5c}
+@media(max-width:860px){#depan>div{grid-template-columns:minmax(0,1fr);padding:20px 16px 28px}}
+</style>
+<section id="depan" data-s="video" hidden><div><h2>Anatomi Rumah Tinggal 2 Lantai</h2>
+<div><video id="vid" controls playsinline preload="metadata" poster="poster.jpg" src="pengantar.mp4">Peramban ini tidak dapat memutar video.</video><p id="vgagal" hidden style="margin-top:12px">Video tidak dapat dimuat. Muat ulang halaman, atau lanjutkan ke Jelajah 3D.</p>
+<div class="row"><a href="#jelajah">Jelajahi model 3D</a><a href="#bangun">Lihat cara membangun</a><a href="#gambar">Buka gambar A3</a></div></div>
+<ol id="bab" aria-label="Bab video"></ol></div></section>
+<section id="tiga">
+<div id="stage" role="img" aria-label="Model 3D rumah tinggal 2 lantai"><div id="wait">Menyiapkan model 3D…</div></div>
+<div id="panel">
+ <div data-p="jelajah" hidden>
+  <div id="info"></div>
+  <div class="row"><button id="bUtuh">Utuh</button><button id="bZ">Potong melintang</button><button id="bX">Potong memanjang</button><button id="bSemua">Tampilkan semua</button></div>
+  <label for="cut">Letak potongan <output id="cutO"></output></label><input type="range" id="cut" min="0" max="100" value="50">
+  <label for="urai">Urai per lantai <output id="uraiO"></output></label><input type="range" id="urai" min="0" max="3.5" step=".1" value="0">
+  <p class="soft">Geser untuk memutar, cubit atau gulir untuk memperbesar, klik bagian untuk memilih.</p>
+  <ul class="list" id="daftar"></ul>
+ </div>
+ <div data-p="bangun" hidden><div class="step" id="steps"></div><h2 id="bj"></h2><p id="bt" style="min-height:6em"></p>
+  <div class="row"><button id="bp">Sebelumnya</button><button class="main" id="bn">Tahap berikutnya</button><button id="bplay">Putar</button></div>
+  <label for="wk">Akhir minggu ke <output id="wkO"></output></label><input type="range" id="wk" min="0" max="30" value="0">
+  <dl id="bq"></dl><p class="soft"><span class="sw"></span>Kuning menandai pekerjaan yang sedang berjalan. Waktu mengikuti tab Jadwal.</p></div>
+ <div data-p="kuis" hidden><h2>Bagian apa yang menyala?</h2><p class="soft">Skor <span class="num" id="skor">0 / 0</span></p><div class="opt" id="opt"></div><p id="fb" aria-live="polite"></p><button class="main" id="qn">Soal berikutnya</button></div>
+</div></section>
+<style>
+.page{max-width:1240px;margin:0 auto;padding:36px 20px 56px}.lebar{max-width:1560px}
+.gb{background:var(--sky);border-radius:12px;padding:10px;margin:0 0 20px}.gb svg{display:block;width:100%;height:auto}
+svg text{font-family:Inter,sans-serif;font-weight:500;fill:var(--ink)}svg .d{stroke:var(--ink);stroke-width:.025;fill:none}svg .z{cursor:pointer}svg .z:hover{opacity:.7}
+.fl{stroke-dasharray:.3 .2;animation:fl 1s linear infinite}@keyframes fl{to{stroke-dashoffset:-.5}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:9px 8px 9px 0;border-bottom:1px solid var(--line)}td.num,th.num{text-align:right}
+.big{font:700 34px/1 "Space Grotesk",sans-serif;display:block;margin-bottom:4px}.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;margin:0 0 22px}
+.warn{color:var(--clay);font-weight:600}.kam{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:6px 28px}.kam article{padding:16px 0;border-top:1px solid var(--line)}.kam h3{margin:0}
+#cari{width:100%;max-width:420px;margin-bottom:18px}
+.set{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;margin:0 0 20px}.set label{font-size:14px}.set input,.set select{display:block;margin-top:4px}
+</style>
+<section class="page" data-s="denah" hidden><h2>Denah dan potongan</h2><p>Gambar ini diiris langsung dari model 3D. Klik satu elemen untuk melihatnya di 3D.</p>
+<div class="two"><div><h3>Denah lantai 1</h3><div class="gb" id="dn1"></div></div><div><h3>Denah lantai 2</h3><div class="gb" id="dn2"></div></div>
+<div><h3>Potongan melintang</h3><label for="pz">Jarak dari dinding belakang <output id="pzO"></output></label><input type="range" id="pz" min="0" max="10" step=".1" value="5.3"><div class="gb" id="ptz"></div></div>
+<div><h3>Potongan memanjang</h3><label for="px">Jarak dari dinding kiri <output id="pxO"></output></label><input type="range" id="px" min="0" max="8" step=".1" value="6.3"><div class="gb" id="ptx"></div></div>
+<div><h3>Data model</h3><table id="tD"></table></div><div><h3>Volume dari model</h3><table id="tV"></table></div></div>
+<p class="soft">Rumah ini model rekaan untuk belajar, bukan gambar kerja. Dimensi struktur wajib dihitung ulang untuk lokasi dan beban sebenarnya.</p></section>
+<style>#gb{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:auto}#gb.z{max-height:86vh}#gb img{display:block;width:100%;height:auto;cursor:zoom-in}#gb.z img{width:2480px;max-width:none;cursor:zoom-out}#gsel{max-width:100%}.gn{align-items:center}</style>
+<section class="page lebar" data-s="gambar" hidden><h2>Gambar rencana A3</h2><p>21 lembar denah, tampak, potongan, detail kusen, pondasi, penulangan, dan utilitas, dibuat dari model 3D yang sama. Klik gambar untuk memperbesar.</p>
+<div class="row gn"><button id="gp">Sebelumnya</button><select id="gsel" aria-label="Pilih lembar"></select><button id="gx">Berikutnya</button><button class="main" id="gpdf" hidden>Unduh PDF A3</button><button class="main" id="gdxf" hidden>Unduh CAD (DXF)</button><span class="soft" id="gst" role="status"></span></div>
+<div id="gb" tabindex="0" aria-label="Lembar gambar"><img id="gi" alt="" width="2480" height="1753"></div>
+<p class="soft" style="margin-top:14px">Dimensi struktur dan tulangan pada gambar adalah contoh untuk belajar, bukan hasil perhitungan proyek.</p></section>
+<style>.k4+h3{margin-top:32px}.k4{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 36px;align-items:start}@media(max-width:860px){.k4{grid-template-columns:minmax(0,1fr)}}
+.tum{display:flex;height:40px;border-radius:6px;overflow:hidden;margin:0 0 8px}.tum i{display:block}.leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin:0 0 18px}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}</style>
+<section class="page" data-s="beban" hidden><h2>Dari atap sampai tanah: berapa beban satu kolom?</h2><p>Pilih kolom pada denah, lalu ubah kondisi tanah, fungsi ruang, dan jenis dinding.</p>
+<div class="k4"><div><div class="gb" id="bbD"></div><label for="b1">Daya dukung izin tanah, q<sub>izin</sub> <output id="b1o"></output></label><input type="range" id="b1" min="30" max="250" step="5" value="120">
+<label for="b2">Beban hidup lantai 2 <output id="b2o"></output></label><input type="range" id="b2" min="1" max="5" step=".01" value="1.92">
+<label for="b3">Dinding lantai 2</label><select id="b3" style="margin:4px 0 0;width:100%"><option value="2.5">Bata merah ½ batu diplester, 2,5 kN/m²</option><option value="1.2">Bata ringan 10 cm diplester, 1,2 kN/m²</option></select></div>
+<div><div class="stat" id="bbS"></div><div class="tum" id="bbT"></div><div class="leg" id="bbL"></div><p id="bbP" aria-live="polite"></p><div class="gb" id="bbF"></div></div></div>
+<h3>Cara menghitungnya</h3><p>Beban dihitung dengan luas tributari: tiap kolom memikul setengah bentang ke segala arah. Luas telapak perlu A = 1,1 P / q<sub>izin</sub>, dengan P beban layan dan 10% untuk berat telapak serta tanah di atasnya. Dinding lantai 1 dianggap dipikul sloof dan pondasi batu kali. Momen akibat gempa, tebal telapak terhadap geser pons, dan penurunan belum diperiksa.</p>
+<p>Beban hidup hunian 1,92 kN/m² mengikuti SNI 1727:2020. Berat jenis beton bertulang 24 kN/m³.</p></section>
+<section class="page" data-s="kerusakan" hidden><h2>Enam kerusakan yang paling sering ditemui</h2><div class="row" id="am"></div><div class="k4" style="grid-template-columns:"><div class="gb" id="svC"></div><div id="at" aria-live="polite"></div></div></section>
+<style>
+.gt{position:relative;width:max-content;font-size:14px}.gr{display:grid;height:42px;align-items:center;border-bottom:1px solid var(--line)}.gr>*{padding:0 6px}.gr .nm{position:sticky;left:0;background:var(--bg);z-index:3;height:41px;display:flex;align-items:center;gap:8px;line-height:1.2}
+.gr input{min-height:34px;height:34px;width:100%;padding:0 6px;border-radius:5px;font-size:16px}.gr.h{height:46px;font-weight:600}.gr .num{font-size:13px}.gr.kr .nm{color:var(--clay);font-weight:600}
+.gt svg{position:absolute;pointer-events:none}.gt svg text{font-size:12px}
+@media(max-width:700px){.gr .nm{width:150px}}
+#err{color:var(--clay);font-weight:600}
+</style>
+<section class="page lebar" data-s="jadwal" hidden><h2>Penjadwalan proyek dan lintasan kritis</h2><p>Ubah durasi atau hubungan kerja. Tanggal, waktu tenggang, lintasan kritis, kurva S, dan animasi di tab Bangun ikut dihitung ulang.</p>
+<div class="set"><label for="mulai">Tanggal mulai<input type="date" id="mulai"></label><label for="hk">Hari kerja<select id="hk"><option value="5">Senin sampai Jumat</option><option value="6">Senin sampai Sabtu</option><option value="7">Setiap hari</option></select></label><label for="lb0">Libur Lebaran, dari<input type="date" id="lb0"></label><label for="lb1">sampai<input type="date" id="lb1"></label><button id="jreset">Kembalikan jadwal awal</button><button id="jcopy">Salin untuk Excel</button></div>
+<div class="stat" id="jS"></div><p id="err" role="alert"></p>
+<div class="scroll" id="gantt" tabindex="0" aria-label="Diagram Gantt"></div>
+<p class="soft" style="margin-top:14px"><i class="sw" style="background:var(--clay)"></i>Kritis: terlambat sehari, proyek terlambat sehari. <i class="sw" style="background:var(--air);margin-left:12px"></i>Tidak kritis. Garis tipis di belakang batang adalah waktu tenggang total.</p>
+<div class="two"><div><h3>Menulis hubungan kerja</h3><p><span class="num">8</span> atau <span class="num">8FS</span>: mulai setelah kegiatan 8 selesai. <span class="num">9FS+14</span>: 14 hari kerja setelah kegiatan 9 selesai, misalnya menunggu perancah boleh dibongkar. <span class="num">13SS+6</span>: mulai 6 hari kerja setelah kegiatan 13 mulai. <span class="num">18FF+2</span>: selesai paling cepat 2 hari kerja setelah kegiatan 18 selesai. Pisahkan dengan titik koma.</p></div>
+<div><h3>Hari yang dilewati</h3><p>Libur nasional 2027 sesuai SKB 3 Menteri sudah dikecualikan, ditambah jeda Lebaran yang dapat Anda atur. Cuti bersama di luar jeda itu tetap dihitung sebagai hari kerja.</p></div></div></section>
+<style>#ks{position:relative}#ks svg{display:block;width:100%}#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:6px;padding:7px 10px;font-size:13px;line-height:1.4;white-space:nowrap}
+.ri{display:flex;gap:8px;padding-bottom:10px}.ri label{font-size:13px;width:74px;text-align:center}.ri input{width:74px;text-align:center;padding:0 4px;margin-top:2px}
+#ts svg text{font-size:12px}.harga input{width:130px;text-align:right}</style>
+<section class="page lebar" data-s="kurva-s" hidden><h2 id="kJ"></h2><p id="kP"></p>
+<div class="stat" id="kS"></div>
+<div class="set"><label for="mst">Tanggal status, akhir minggu ke<input type="number" id="mst" min="1" max="99"></label><button id="bLate">Tampilkan batas paling lambat</button><button id="rKosong">Kosongkan realisasi</button><button id="kcopy">Salin untuk Excel</button></div>
+<div id="ks"><svg id="ksv" height="400" role="img" aria-label="Kurva S rencana dan realisasi"></svg><div id="tip" hidden></div></div>
+<h3 style="margin-top:22px">Realisasi kumulatif per minggu (%)</h3><p class="soft" id="rc"></p><div class="scroll ri" id="ri"></div>
+<h3 style="margin-top:22px">Time schedule dengan kurva S</h3><p class="soft">Angka di tiap kotak adalah bobot (%) yang direncanakan selesai pada minggu itu.</p><div class="scroll" id="ts" tabindex="0" aria-label="Tabel time schedule"></div>
+<h3 style="margin-top:30px">Dari mana bobot berasal</h3><p>Bobot = biaya kegiatan dibagi biaya total. Volume diambil dari model 3D, kecuali yang bersatuan ls. Harga satuan adalah angka contoh, silakan diganti.</p><div class="scroll"><table class="harga" id="tB" style="min-width:680px"></table></div>
+<div class="two" style="margin-top:28px"><div><h3>Kapan kontrak disebut kritis?</h3><p>Untuk kontrak pemerintah: keterlambatan lebih dari 10% saat rencana masih 0–70%, atau lebih dari 5% saat rencana sudah 70–100%. Setelah itu dilakukan rapat pembuktian (<i lang="en">show cause meeting</i>).</p><p class="soft">Sumber: <a href="https://sda.pu.go.id/balai/bbwsserayuopak/storage/pdf/sop/u1csX-7. SOP Kontrak Kritis_BBWS SO.pdf" style="color:var(--air)">SOP Kontrak Kritis BBWS Serayu Opak</a>.</p></div>
+<div><h3>Arti SPI dan perkiraan selesai</h3><p>SPI = realisasi dibagi rencana pada tanggal yang sama. Perkiraan selesai memakai <i lang="en">earned schedule</i>: dicari minggu ketika rencana mencapai nilai realisasi hari ini, lalu laju itu diteruskan sampai akhir. Hasilnya perkiraan kasar, terutama di minggu-minggu awal.</p></div></div></section>
+<section class="page" data-s="kamus" hidden><h2>Kamus bagian rumah</h2><input id="cari" type="search" style="min-height:46px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 14px" placeholder="Cari istilah Indonesia atau Inggris" aria-label="Cari istilah"><div class="kam" id="kam"></div></section>
+</main>
+<style>footer{background:var(--head);color:#fff;padding:26px 20px;font-size:14px}footer div{max-width:1200px;margin:auto}footer p{max-width:100ch;margin:0 0 6px}footer a{color:#fff}</style>
+<footer><div><p><b>© 2026 Mohamad Khoiri · Departemen Teknik Infrastruktur Sipil (DTIS), Fakultas Vokasi ITS · Katalog Program Geoteknik v1.0</b></p><p>Kontak &amp; dukungan: <a href="mailto:mkhoiri@its.ac.id">mkhoiri@its.ac.id</a></p><p>Alat bantu pembelajaran geoteknik. Tidak menggantikan guru, dosen, atau buku teks. Penggunaan pada proyek profesional wajib di bawah pengawasan ahli geoteknik bersertifikat.</p></div></footer>
+<script>
+/* ===== Data isi: bagian rumah ===== */
+const G=['Pondasi dan tanah','Struktur atas','Atap','Dinding, bukaan, dan penyelesaian','Utilitas'];
+const P=[
+{id:'tanah',n:'Tanah dasar',en:'Subsoil',c:'#a58a62',g:0,f:'Penerima akhir semua beban rumah. Kekuatannya menentukan jenis dan ukuran pondasi.',m:'Diperiksa dengan sondir atau bor sebelum desain. Lapisan humus dibuang karena mudah memampat.',x:'Tanah lunak atau timbunan baru menyebabkan penurunan dan dinding retak.'},
+{id:'pasir',n:'Pasir urug dan lantai kerja',en:'Sand bedding and lean concrete',c:'#e3c97a',g:0,in:1,f:'Meratakan dasar galian dan menjaga tulangan telapak tetap bersih dari lumpur.',m:'Pasir padat 5 cm, lalu beton tanpa tulangan 5 cm.',x:'Tanpa lantai kerja, air semen terserap tanah dan selimut beton bawah menjadi keropos.'},
+{id:'telapak',n:'Pondasi telapak',en:'Pad footing',c:'#8d9aa3',g:0,in:1,f:'Menyebarkan beban kolom ke luas tanah yang lebih besar.',m:'Beton bertulang 1,4 × 1,4 m, tebal 30 cm, dasar pada elevasi −1,50 m.',x:'Bila terlalu kecil, tekanan melampaui daya dukung tanah dan kolom turun.'},
+{id:'batukali',n:'Pondasi batu kali',en:'Rubble stone strip foundation',c:'#6f6a62',g:0,in:1,f:'Memikul sloof dan dinding lantai 1 secara menerus, sekaligus menahan urugan bawah lantai.',m:'Pasangan batu kali penampang trapesium, atas 30 cm, bawah 60 cm, tinggi 60 cm.',x:'Rongga tanpa adukan membuat pasangan mudah pecah dan dilalui air.'},
+{id:'sloof',n:'Sloof',en:'Tie beam / ground beam',c:'#5f7f93',g:0,in:1,f:'Mengikat semua kolom di dasar supaya bergerak bersama dan memikul dinding lantai 1.',m:'Beton bertulang 20 × 30 cm, diangkur ke pondasi batu kali.',x:'Sambungan sloof dan kolom yang lemah termasuk penyebab umum kerusakan rumah saat gempa.'},
+{id:'rabat',n:'Urugan dan rabat lantai',en:'Fill and slab on grade',c:'#c7bfae',g:0,in:1,f:'Menjadi dasar rata bagi keramik lantai 1.',m:'Pasir urug dipadatkan berlapis, lalu rabat beton 8 cm.',x:'Urugan yang tidak padat membuat keramik ambles dan kopong.'},
+{id:'kolom',n:'Kolom utama',en:'Main column',c:'#7c93a3',g:1,f:'Menyalurkan beban lantai dan atap ke pondasi, serta menahan gaya gempa bersama balok.',m:'Beton bertulang 30 × 30 cm. Sengkang dirapatkan di dekat ujung atas dan bawah.',x:'Sengkang yang jarang atau kait 90° membuat kolom runtuh getas saat gempa.'},
+{id:'balok',n:'Balok lantai',en:'Floor beam',c:'#557487',g:1,in:1,f:'Memikul pelat dan dinding lantai 2 lalu meneruskannya ke kolom.',m:'Beton bertulang 25 × 40 cm, dicor menyatu dengan pelat. Balok anak 20 × 30 cm di tepi lubang tangga.',x:'Balok yang terlalu ramping melendut dan meretakkan dinding di atasnya.'},
+{id:'pelat',n:'Pelat lantai 2',en:'Floor slab',c:'#a9b6bd',g:1,in:1,f:'Memikul orang dan perabot, sekaligus menjadi diafragma yang menyatukan gerak kolom.',m:'Beton bertulang tebal 12 cm dengan tulangan dua arah.',x:'Tulangan atas yang terinjak saat pengecoran menimbulkan retak di sepanjang tumpuan.'},
+{id:'balkon',n:'Balkon kantilever',en:'Cantilever balcony',c:'#b9a58e',g:1,f:'Memperluas ruang lantai 2 dan meneduhi teras.',m:'Pelat dan balok menjorok 1,1 m. Tulangan utama berada di sisi atas.',x:'Tulangan utama yang dipasang di sisi bawah dapat membuat balkon patah.'},
+{id:'tangga',n:'Tangga beton',en:'Reinforced concrete stair',c:'#c08a5a',g:1,in:1,f:'Menghubungkan kedua lantai.',m:'Bentuk U dengan bordes. 20 tanjakan 17,5 cm dan injakan 26 cm.',x:'Tanjakan yang tidak seragam membuat orang mudah tersandung.'},
+{id:'ring',n:'Ring balok',en:'Ring beam',c:'#4c6a7d',g:1,in:1,f:'Mengikat puncak kolom dan dinding, serta menjadi dudukan kuda-kuda.',m:'Beton bertulang 20 × 30 cm mengelilingi bangunan.',x:'Tanpa ikatan ini, dinding atas dan sopi-sopi mudah roboh ke luar.'},
+{id:'praktis',n:'Kolom praktis',en:'Practical column',c:'#9db2be',g:1,in:1,f:'Mengekang bidang dinding bata agar tidak roboh, bukan memikul lantai.',m:'Beton bertulang sekitar 11 × 11 cm di pertemuan dan sela dinding panjang.',x:'Dinding luas tanpa pengekang mudah retak dan roboh saat gempa.'},
+{id:'latei',n:'Balok latei',en:'Lintel',c:'#6d8798',g:1,in:1,f:'Memikul pasangan bata di atas pintu dan jendela.',m:'Beton bertulang tinggi 12 cm, menumpu ke dinding di kedua sisi.',x:'Tanpa latei, beban bata menekan kusen dan muncul retak miring dari sudut bukaan.'},
+{id:'tulangan',n:'Tulangan',en:'Reinforcement',c:'#a63c1e',g:1,in:1,f:'Menahan gaya tarik yang tidak mampu ditahan beton. Sengkang menahan geser dan mengekang inti beton.',m:'Pada model: kolom 8 batang, balok 6 batang, sengkang rapat di daerah ujung. Jumlah sebenarnya mengikuti perhitungan.',x:'Selimut beton yang tipis membuat tulangan berkarat dan beton terkelupas.'},
+{id:'sopi',n:'Sopi-sopi',en:'Gable wall',c:'#c5714c',g:2,f:'Dinding segitiga yang menutup ujung atap pelana.',m:'Pasangan bata, sebaiknya diberi bingkai beton miring di tepi atasnya.',x:'Termasuk bagian yang sering roboh saat gempa karena berdiri bebas.'},
+{id:'kuda',n:'Kuda-kuda baja ringan',en:'Light steel truss',c:'#7f9fb0',g:2,in:1,f:'Rangka segitiga yang membawa beban atap ke ring balok.',m:'Profil C galvalum, jarak antar kuda-kuda sekitar 1,1 m, diangkur ke ring balok.',x:'Jarak terlalu renggang atau sekrup kurang membuat atap melendut dan runtuh.'},
+{id:'reng',n:'Reng',en:'Roof batten',c:'#a8bcc6',g:2,in:1,f:'Dudukan genteng dan pengaku antar kuda-kuda.',m:'Profil baja ringan, jarak mengikuti ukuran genteng.',x:'Jarak yang tidak seragam membuat genteng renggang dan bocor.'},
+{id:'genteng',n:'Penutup atap genteng',en:'Roof tiles',c:'#b24f2c',g:2,f:'Mengalirkan hujan dan meredam panas.',m:'Genteng pada kemiringan 30°.',x:'Kemiringan terlalu landai membuat air masuk lewat tumpang tindih genteng.'},
+{id:'nok',n:'Bubungan',en:'Ridge cap',c:'#8d3b20',g:2,f:'Menutup pertemuan kedua bidang atap di puncak.',m:'Genteng nok dengan adukan atau penutup kering.',x:'Adukan yang retak menjadi sumber bocor yang paling sering.'},
+{id:'lisplang',n:'Lisplang',en:'Fascia board',c:'#ece7da',g:2,f:'Menutup ujung reng dan kuda-kuda serta menjadi dudukan talang.',m:'Papan semen serat atau kayu.',x:'Papan lapuk membuat talang turun.'},
+{id:'talang',n:'Talang dan pipa hujan',en:'Gutter and downpipe',c:'#4aa3a0',g:2,f:'Mengumpulkan air hujan dan membawanya ke sumur resapan.',m:'Talang datar dipasang sedikit miring ke arah pipa tegak.',x:'Talang tersumbat meluap ke dinding dan plafon.'},
+{id:'bata',n:'Dinding bata',en:'Brick masonry wall',c:'#c0623d',g:3,in:1,f:'Memisahkan ruang dan menahan cuaca. Pada rumah rangka beton, dinding menjadi beban bagi balok.',m:'Bata merah ½ batu. Bagian bawah dan kamar mandi memakai adukan kedap air (trasraam).',x:'Tanpa angkur ke kolom, dinding terpisah dan roboh saat gempa.'},
+{id:'plester',n:'Plesteran, acian, dan cat',en:'Plaster and paint',c:'#efe9da',g:3,f:'Meratakan dan melindungi permukaan bata.',m:'Plester sekitar 15–20 mm, acian semen, lalu cat setelah dinding cukup kering.',x:'Pengeringan terlalu cepat menimbulkan retak rambut.'},
+{id:'kusen',n:'Kusen',en:'Door and window frame',c:'#6b4427',g:3,f:'Bingkai tempat pintu dan jendela dipasang.',m:'Kayu, aluminium, atau uPVC, diangkur ke dinding.',x:'Celah tanpa penutup menjadi jalan air hujan.'},
+{id:'pintu',n:'Daun pintu',en:'Door leaf',c:'#9a6538',g:3,f:'Akses dan pengaman ruang.',m:'Pintu utama lebar 100 cm, pintu kamar 80 cm, pintu kamar mandi 75 cm.',x:'Kayu yang belum kering memuai dan macet.'},
+{id:'jendela',n:'Jendela',en:'Window',c:'#7fc3d6',g:3,f:'Memasukkan cahaya dan udara. Boven di kamar mandi membuang kelembapan.',m:'Kaca dalam bingkai, sebagian dapat dibuka.',x:'Bukaan yang kurang membuat ruang lembap dan berjamur.'},
+{id:'plafon',n:'Plafon',en:'Ceiling',c:'#f3f0e6',g:3,in:1,f:'Menutup rangka dan instalasi, serta mengurangi panas dari atap.',m:'Papan gipsum pada rangka hollow. Area basah memakai papan semen.',x:'Noda cokelat adalah tanda bocor di atasnya.'},
+{id:'lantai',n:'Keramik lantai',en:'Floor tiles',c:'#d9cdb4',g:3,in:1,f:'Permukaan yang kuat dan mudah dibersihkan.',m:'Keramik di atas adukan atau perekat, dengan nat antar keping.',x:'Adukan yang tidak penuh membuat keramik kopong dan terangkat.'},
+{id:'teras',n:'Teras, carport, dan pagar',en:'Terrace, carport and fence',c:'#a7a69c',g:3,f:'Peralihan dari halaman ke dalam rumah.',m:'Rabat beton dan pasangan bata, lantai dibuat miring ke luar.',x:'Pelat yang menyatu dengan rumah tanpa celah sering retak di pertemuannya.'},
+{id:'toren',n:'Menara dan tandon air',en:'Elevated water tank',c:'#e08a2c',g:4,f:'Menyimpan air dan memberi tekanan dengan gravitasi.',m:'Tandon di atas menara baja, dasar tangki lebih tinggi daripada keran tertinggi.',x:'Letak terlalu rendah membuat pancuran lantai 2 lemah.'},
+{id:'airbersih',n:'Pipa air bersih',en:'Water supply',c:'#2a7fd4',g:4,in:1,f:'Membawa air dari meter ke tandon lalu ke keran.',m:'Pipa PVC atau PPR, diuji tekan sebelum dinding diplester.',x:'Sambungan bocor di dalam dinding baru terlihat setelah cat menggelembung.'},
+{id:'airkotor',n:'Pipa air kotor dan bekas',en:'Waste pipes',c:'#8a5a2b',g:4,in:1,f:'Air kotor dari kloset menuju tangki septik. Air bekas mandi dan cuci menuju saluran kota.',m:'Kemiringan umumnya 1–2%, dilengkapi leher angsa dan pipa udara.',x:'Pipa terlalu datar mudah mampet.'},
+{id:'septik',n:'Tangki septik',en:'Septic tank',c:'#77756b',g:4,in:1,f:'Mengendapkan dan mengurai tinja sebelum cairannya diresapkan.',m:'Kedap air, dua ruang, berlubang kontrol, dan disedot berkala.',x:'Tangki yang bocor mencemari sumur.'},
+{id:'resapan',n:'Bidang resapan',en:'Leach field',c:'#b8ad93',g:4,in:1,f:'Meresapkan cairan dari tangki septik ke tanah.',m:'Kerikil di dalam tanah. Jarak ke sumur air bersih minimal 10 m.',x:'Di tanah lempung atau muka air tinggi, resapan lambat dan cairan meluap.'},
+{id:'sumur',n:'Sumur resapan hujan',en:'Rainwater infiltration well',c:'#3c8d86',g:4,in:1,f:'Memasukkan air hujan dari atap ke tanah untuk mengurangi limpasan.',m:'Buis beton berlubang berisi batu, dengan luapan ke saluran kota.',x:'Tanpa saringan, endapan menyumbat pori tanah.'},
+{id:'listrik',n:'Instalasi listrik',en:'Electrical installation',c:'#f0a22e',g:4,in:1,f:'Membagi daya dari meter ke panel, lampu, dan stop kontak.',m:'Kabel di dalam pipa konduit, pemutus arus per kelompok, dan pentanahan.',x:'Sambungan longgar dan kabel terlalu kecil menimbulkan panas dan kebakaran.'},
+{id:'sanitair',n:'Sanitair',en:'Sanitary fixtures',c:'#fbfbf8',g:4,in:1,f:'Kloset dan wastafel di kamar mandi kedua lantai.',m:'Kamar mandi lantai 2 berada tepat di atas kamar mandi lantai 1 supaya pipa pendek.',x:'Lantai kamar mandi lantai 2 tanpa lapis kedap air akan membocori plafon di bawahnya.'}];
+const by=Object.fromEntries(P.map(p=>[p.id,p]));
+/* ===== Kegiatan: [nama, durasi, pendahulu, satuan, harga contoh] nomor = indeks+1 ===== */
+const K0=[
+['Persiapan dan bouwplank',6,'','ls',9e6],
+['Galian tanah pondasi',6,'1','m³',11e4],
+['Pasir urug dan lantai kerja',3,'2SS+4','m³',95e4],
+['Pondasi telapak',8,'3','m³',54e5],
+['Pondasi batu kali',7,'4SS+4','m³',115e4],
+['Sloof',7,'4; 5','m³',62e5],
+['Urugan kembali dan rabat lantai',4,'6FS+2','m²',185e3],
+['Kolom lantai 1',8,'6FS+2','m³',72e5],
+['Balok, pelat lantai 2, balkon',18,'8','m³',63e5],
+['Tangga beton',7,'9','m³',75e5],
+['Kolom lantai 2',8,'9FS+3','m³',72e5],
+['Ring balok',7,'11','m³',66e5],
+['Dinding bata lantai 1',15,'9FS+14','m²',175e3],
+['Dinding bata lantai 2 dan sopi-sopi',16,'12; 13SS+6','m²',18e4],
+['Rangka atap baja ringan',7,'12FS+7; 14SS+10','m²',195e3],
+['Penutup atap, lisplang, talang',7,'14; 15','m²',175e3],
+['Instalasi air dan listrik',14,'13; 14SS+6','ls',48e6],
+['Plesteran dan acian',24,'14; 17SS+7','m²',88e3],
+['Kusen, pintu, jendela',10,'18SS+10','m²',19e5],
+['Tangki septik dan resapan',7,'7','ls',195e5],
+['Rangka dan papan plafon',12,'16; 18SS+12','m²',165e3],
+['Keramik lantai',16,'18SS+14','m²',295e3],
+['Sanitair, lampu, stop kontak',7,'21; 22','ls',27e6],
+['Pengecatan',14,'19; 21; 22SS+8','m²',42e3],
+['Teras, carport, pagar, halaman',8,'20; 24SS+6','ls',28e6],
+['Pembersihan dan serah terima',3,'23; 24; 25','ls',4e6]];
+/* tahap: judul, uraian, nomor kegiatan penutup tahap */
+const BGN=[
+['Menyiapkan lahan dan bouwplank','Humus dikupas, lalu papan bouwplank dipasang mengelilingi bangunan. Benang di atas papan menandai as kolom dan elevasi lantai.',1],
+['Menggali pondasi','Lubang telapak digali sampai −1,60 m, parit batu kali sampai −0,95 m. Dasar galian diperiksa: bila masih lunak, kedalaman atau ukuran pondasi ditinjau ulang.',2],
+['Membuat pondasi telapak dan batu kali','Setelah pasir dan lantai kerja, tulangan telapak dan stek kolom dirakit lalu dicor. Batu kali dipasang di antaranya.',5],
+['Mengikat dengan sloof','Sloof mengikat semua kolom. Galian ditimbun kembali berlapis, dipadatkan, lalu lantai 1 dirabat.',7],
+['Mendirikan kolom lantai 1','Tulangan disambung ke stek, bekisting ditegakkan dan diperiksa ketegakannya sebelum pengecoran.',8],
+['Mengecor lantai 2 dan tangga','Perancah memikul bekisting balok dan pelat. Perancah dibiarkan sampai beton cukup kuat, karena itu dinding lantai 1 menunggu.',10],
+['Kolom lantai 2 dan ring balok','Ring balok menutup rangka beton menjadi kotak yang saling terikat. Angkur kuda-kuda ditanam saat pengecoran.',12],
+['Memasang dinding bata','Kolom praktis dan latei dikerjakan bersama pasangan bata. Tinggi pasangan per hari dibatasi sekitar 1 m agar adukan tidak tertekan.',14],
+['Memasang atap','Kuda-kuda diangkur ke ring balok, disusul reng, genteng, bubungan, lisplang, dan talang. Setelah tertutup, pekerjaan dalam tidak lagi bergantung cuaca.',16],
+['Menanam instalasi dan memplester','Pipa dan konduit ditanam dan diuji lebih dulu. Dinding baru boleh ditutup plester setelah uji tekan lulus.',18],
+['Plafon, kusen, dan keramik','Pekerjaan penyelesaian berjalan tumpang tindih. Urutannya dari atas ke bawah supaya lantai tidak rusak.',22],
+['Mengecat, menata halaman, serah terima','Cat dikerjakan setelah dinding kering. Sebelum serah terima, semua keran, lampu, dan pintu dicoba dan cacat kecil diperbaiki.',26]];
+/* libur nasional 2027 (SKB 3 Menteri) */
+const LIBUR=['2027-01-01','2027-01-05','2027-02-06','2027-03-08','2027-03-10','2027-03-11','2027-03-26','2027-03-28','2027-05-01','2027-05-06','2027-05-17','2027-05-20','2027-06-01','2027-06-06','2027-08-15','2027-08-17','2027-12-25','2027-12-26'];
+
+/* lembar gambar A3 */
+const LBR=[["AR-00", "Daftar Gambar dan Catatan Umum"], ["AR-01", "Situasi"], ["AR-02", "Denah Lantai 1 dan Lantai 2"], ["AR-03", "Tampak Depan dan Belakang"], ["AR-04", "Tampak Samping"], ["AR-05", "Potongan A-A"], ["AR-06", "Potongan B-B"], ["AR-07", "Rencana Atap"], ["AR-08", "Detail Atap"], ["AR-09", "Detail Tangga"], ["AR-10", "Kusen Pintu P1, P2, P3, PJ"], ["AR-11", "Kusen Jendela J1–J9 dan BV"], ["AR-12", "Detail Sambungan Kusen"], ["ST-01", "Denah Pondasi dan Sloof"], ["ST-02", "Detail Pondasi"], ["ST-03", "Denah Balok, Pelat Lantai 2, dan Ring Balok"], ["ST-04", "Penampang dan Penulangan"], ["ST-05", "Penulangan Portal dan Balkon"], ["ME-01", "Rencana Air Bersih, Air Kotor, Air Hujan"], ["ME-02", "Rencana Instalasi Listrik"], ["ME-03", "Detail Tangki Septik dan Resapan"]];
+
+/* bab video pengantar */
+const BAB=[[0, "Pembuka"], [18.91, "Tanah dan pondasi"], [49.09, "Rangka beton"], [79.1, "Tangga dan balkon"], [96.62, "Dinding dan atap"], [120.81, "Utilitas"], [135.25, "Jalan beban"], [163.2, "Cara membangun"], [188.57, "Jadwal"], [206.24, "Kurva S"], [228.12, "Tanda kerusakan"], [243.72, "Ringkasan"]];
+</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>{
+/* ===== Model: semua elemen adalah prisma. ax='z': poligon (x,y) diekstrusi sepanjang z; ax='x': poligon (z,y) sepanjang x. a = nomor kegiatan, L = tingkat ===== */
+const X=[0,4.5,8],Z=[0,3,6.6,10],PR=[];
+const lv=y=>y<-.06?0:y<3.05?1:y<6.79?2:3;
+const add=(id,a,ax,p,e0,e1,o={})=>{const q={id,a,ax,p,e0,e1,...o};q.L??=lv(Math.min(...p.map(v=>v[1]))/2+Math.max(...p.map(v=>v[1]))/2);PR.push(q);return q};
+const B=(id,a,x0,x1,y0,y1,z0,z1,o)=>add(id,a,'z',[[x0,y0],[x1,y0],[x1,y1],[x0,y1]],z0,z1,o);
+const T=(id,a,r,pts,o={})=>{for(let i=1;i<pts.length;i++){const A=pts[i-1],C=pts[i];PR.push({id,a,A,C,r,L:lv((A[1]+C[1])/2),...o})}};
+/* pondasi */
+for(const x of X)for(const z of Z){B('pasir',3,x-.8,x+.8,-1.6,-1.5,z-.8,z+.8);B('telapak',4,x-.7,x+.7,-1.5,-1.2,z-.7,z+.7);B('telapak',4,x-.15,x+.15,-1.2,-.05,z-.15,z+.15);
+ B('kolom',8,x-.15,x+.15,-.05,3.38,z-.15,z+.15,{L:1});B('kolom',11,x-.15,x+.15,3.5,6.5,z-.15,z+.15)}
+const bent=(a,f)=>{for(let i=1;i<a.length;i++)f(a[i-1]+.15,a[i]-.15)};
+const trap=c=>[[c-.3,-.95],[c+.3,-.95],[c+.15,-.35],[c-.15,-.35]];
+for(const x of X)bent(Z,(s,e)=>{add('batukali',5,'z',trap(x),s,e);B('sloof',6,x-.1,x+.1,-.35,-.05,s,e);B('balok',9,x-.125,x+.125,3.1,3.38,s,e,{L:2})});
+for(const z of Z)bent(X,(s,e)=>{add('batukali',5,'x',trap(z),s,e);B('sloof',6,s,e,-.35,-.05,z-.1,z+.1);B('balok',9,s,e,3.1,3.38,z-.125,z+.125,{L:2});B('ring',12,s-.05,e+.05,6.5,6.8,z-.1,z+.1,{L:2})});
+for(const x of X)B('ring',12,x-.1,x+.1,6.5,6.8,-.1,10.1,{L:2});
+B('rabat',7,.1,7.9,-.3,-.12,.1,9.9,{L:1,v:'#d6bd86'});B('rabat',7,.1,7.9,-.12,-.04,.1,9.9,{L:1});B('lantai',22,.07,7.93,-.04,0,.07,9.93,{L:1});
+/* lantai 2 dengan lubang tangga */
+const VO=[5.85,7.875,3.125,6.475],lt2=(id,a,y0,y1,m)=>{B(id,a,-m,8+m,y0,y1,-m,VO[2],{L:2});B(id,a,-m,VO[0],y0,y1,VO[2],VO[3],{L:2});B(id,a,VO[1],8+m,y0,y1,VO[2],VO[3],{L:2});B(id,a,-m,8+m,y0,y1,VO[3],10+m,{L:2})};
+lt2('pelat',9,3.38,3.5,.15);lt2('lantai',22,3.5,3.55,-.07);B('balok',9,5.65,5.85,3.2,3.38,3.125,6.475,{L:2});
+B('balkon',9,4.35,8.15,3.33,3.45,10.15,11.25,{L:2});for(const x of[4.45,8.05])B('balkon',9,x-.1,x+.1,3.1,3.33,10.15,11.15,{L:2});B('balkon',9,4.35,8.15,3.18,3.33,11.1,11.25,{L:2});
+const rel='#4a4f52';for(const x of[4.42,8.08])T('balkon',19,.022,[[x,4.35,10.15],[x,4.35,11.18]],{v:rel,L:2});T('balkon',19,.022,[[4.42,4.35,11.18],[8.08,4.35,11.18]],{v:rel,L:2});for(let x=4.42;x<8.1;x+=.183)T('balkon',19,.01,[[x,3.45,11.18],[x,4.35,11.18]],{v:rel,L:2});for(let z=10.3;z<11.1;z+=.18)for(const x of[4.42,8.08])T('balkon',19,.01,[[x,3.45,z],[x,4.35,z]],{v:rel,L:2});
+/* tangga */
+{const a=[[6.207,0],[6.44,0]],b=[[4.1,1.593],[4.1,1.75]];for(let i=0;i<9;i++){const z=6.44-.26*i,y=.175*(i+1);a.push([z,y],[z-.26,y]);const u=4.1+.26*i,w=1.75+.175*(i+1);b.push([u,w],[u+.26,w])}
+a.push([4.1,1.418]);b.push([6.44,3.168]);add('tangga',10,'x',a,5.85,6.8,{L:1});add('tangga',10,'x',b,6.92,7.87,{L:1});B('tangga',10,5.85,7.875,1.61,1.75,3.125,4.1,{L:1});
+T('tangga',19,.025,[[6.8,.95,6.4],[6.8,2.5,4.15],[6.95,2.6,4.15],[6.95,4.2,6.4]],{v:'#7a4a26',L:1});for(let i=0;i<9;i+=1){T('tangga',19,.01,[[6.78,.175*(i+1),6.31-.26*i],[6.78,.95+.689*.26*i+.06,6.31-.26*i]],{v:rel,L:1})}
+T('tangga',19,.022,[[5.88,4.45,3.15],[5.88,4.45,6.45]],{v:'#7a4a26',L:2});for(let z=3.2;z<6.5;z+=.18)T('tangga',19,.01,[[5.88,3.55,z],[5.88,4.45,z]],{v:rel,L:2})}
+/* dinding dengan bukaan: [mulai, akhir, ambang bawah, ambang atas, jenis] */
+function W(ax,c,a,b,lt,ops=[]){const y0=lt==1?-.05:3.5,yt=lt==1?3.1:6.5,f=lt==1?0:3.55,act=lt==1?13:14,o={L:lt};
+ const bx=(id,k,s,e,u,w,d0,d1,q={})=>{if(e-s<.005||w-u<.005)return;ax=='x'?B(id,k,s,e,u,w,c+d0,c+d1,{...o,...q}):B(id,k,c+d0,c+d1,u,w,s,e,{...o,...q})};
+ const seg=(s,e,u,w)=>{bx('bata',act,s,e,u,w,-.055,.055);bx('plester',18,s,e,u,w,.055,.075);bx('plester',18,s,e,u,w,-.075,-.055)};
+ let cur=a;for(const[s,e,u0,w0,t]of ops){const u=f+u0,w=f+w0;seg(cur,s,y0,yt);cur=e;if(u0>0)seg(s,e,y0,u);seg(s,e,w+.12,yt);bx('latei',act,s-.1,e+.1,w,w+.12,-.057,.057);bx('plester',18,s,e,w,w+.12,.057,.075);bx('plester',18,s,e,w,w+.12,-.075,-.057);
+  if(t=='O')continue;const k=(...r)=>bx('kusen',19,...r,-.07,.07);k(s,s+.06,u0>0?u:f,w);k(e-.06,e,u0>0?u:f,w);k(s+.06,e-.06,w-.06,w);if(u0>0)k(s+.06,e-.06,u,u+.06);
+  const n=t=='J'?Math.max(1,Math.round((e-s)/.75)):t=='G'?2:1;for(let i=1;i<n;i++){const m=s+(e-s)*i/n;k(m-.025,m+.025,u0>0?u+.06:f,w-.06)}
+  if(t=='P')bx('pintu',19,s+.06,e-.06,f+.01,w-.06,-.02,.02);else bx('jendela',19,s+.06,e-.06,(u0>0?u+.06:f),w-.06,-.006,.006)}
+ seg(cur,b,y0,yt)}
+W('x',0,.15,4.35,1,[[1.5,3,1.1,2.1,'J']]);W('x',0,4.65,7.85,1,[[4.9,5.7,0,2.1,'P'],[6.9,7.4,1.8,2.3,'B']]);
+W('x',10,.15,4.35,1,[[1.2,3.3,.8,2.3,'J']]);W('x',10,4.65,7.85,1,[[4.95,5.95,0,2.2,'P'],[6.4,7.6,.8,2.2,'J']]);
+W('z',0,.15,2.85,1);W('z',0,3.15,6.45,1,[[4,5.6,.8,2.2,'J']]);W('z',0,6.75,9.85,1,[[7.7,8.9,.8,2.2,'J']]);
+W('z',8,.15,2.85,1);W('z',8,3.15,6.45,1,[[4.4,5.2,1.9,2.8,'J']]);W('z',8,6.75,9.85,1,[[7.7,8.9,.8,2.2,'J']]);
+W('x',6.6,.15,4.35,1,[[3.4,4.2,0,2.1,'P']]);W('z',4.5,6.75,9.85,1);W('x',3,4.65,7.85,1,[[4.8,5.6,0,2.1,'P']]);W('z',4.5,.15,2.85,1);W('z',6,.075,2.925,1,[[1.9,2.65,0,2.1,'P']]);
+W('x',0,.15,4.35,2,[[1.5,3,.9,2.1,'J']]);W('x',0,4.65,7.85,2,[[4.85,5.65,.9,2.1,'J'],[6.9,7.4,1.8,2.3,'B']]);
+W('x',10,.15,4.35,2,[[1.2,3.3,.8,2.2,'J']]);W('x',10,4.65,7.85,2,[[5.2,7.2,0,2.25,'G']]);
+W('z',0,.15,2.85,2);W('z',0,3.15,6.45,2,[[4,5.6,.8,2.2,'J']]);W('z',0,6.75,9.85,2,[[7.7,8.9,.8,2.2,'J']]);
+W('z',8,.15,2.85,2);W('z',8,3.15,6.45,2,[[4.4,5.2,1,2.1,'J']]);W('z',8,6.75,9.85,2,[[7.7,8.9,.8,2.2,'J']]);
+W('x',6.6,.15,4.35,2);W('z',4.5,3.15,6.45,2,[[3.4,4.2,0,2.1,'P']]);W('z',4.5,6.75,9.85,2,[[6.9,7.7,0,2.1,'P']]);W('x',3,.15,4.35,2);W('z',4.5,.15,2.85,2,[[1.9,2.7,0,2.1,'P']]);W('x',3,5.85,7.85,2);W('z',6,.075,2.925,2,[[1.9,2.65,0,2.1,'P']]);
+for(const[x,z]of[[6,0],[6,3],[2.25,6.6],[0,3.7],[8,5.6]])for(const l of[1,2])B('praktis',12+l,x-.058,x+.058,l==1?-.05:3.5,l==1?3.1:6.5,z-.058,z+.058,{L:l});
+/* atap pelana: garis bawah kaki kuda-kuda y(x) */
+const yk=x=>6.84+.57735*x,mir=(p,s)=>s?p.map(q=>[8-q[0],q[1]]):p,strip=(a,b,u,w)=>[[a,yk(a)+u],[b,yk(b)+u],[b,yk(b)+w],[a,yk(a)+w]];
+const btg=(a,b,w)=>{const d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=[-(b[1]-a[1])/d*w,(b[0]-a[0])/d*w];return[[a[0]-n[0],a[1]-n[1]],[b[0]-n[0],b[1]-n[1]],[b[0]+n[0],b[1]+n[1]],[a[0]+n[0],a[1]+n[1]]]};
+for(let k=1;k<9;k++){const z=k*10/9,t=(p)=>add('kuda',15,'z',p,z-.025,z+.025,{L:3});t([[0,6.8],[8,6.8],[8,6.88],[0,6.88]]);t(btg([4,6.88],[4,yk(4)],.03));for(const s of[0,1]){t(mir(strip(-.8,4,0,.08),s));t(mir(btg([1.4,6.86],[1.4,yk(1.4)],.022),s));t(mir(btg([2.7,6.86],[2.7,yk(2.7)],.022),s));t(mir(btg([2.7,6.86],[1.4,yk(1.4)],.022),s));t(mir(btg([4,6.86],[2.7,yk(2.7)],.022),s))}}
+const N=17,ds=4.85/N;for(const s of[0,1]){for(let i=0;i<N;i++){const x=-.8+i*ds;add('reng',15,'z',mir(strip(x,x+.045,.08,.12),s),-.8,10.8,{L:3})}
+ const q=[];for(let i=0;i<N;i++){const a=-.85+i*ds,b=a+ds;q.push([a,yk(a)+.205],[b,yk(b)+.15])}q.push([4,yk(4)+.122],[-.85,yk(-.85)+.122]);add('genteng',16,'z',mir(q,s),-.8,10.8,{L:3});
+ add('nok',16,'z',mir(strip(3.74,4,.19,.25),s),-.82,10.82,{L:3});B('lisplang',16,...(s?[8.86,8.9]:[-.9,-.86]),6.2,6.5,-.85,10.85,{L:3});
+ for(const z of[-.85,10.81])add('lisplang',16,'z',mir(strip(-.86,4,-.1,.14),s),z,z+.04,{L:3});
+ add('talang',16,'z',mir([[-1.06,6.42],[-1.06,6.27],[-.9,6.27],[-.9,6.42],[-.92,6.42],[-.92,6.29],[-1.04,6.29],[-1.04,6.42]],s),-.85,10.85,{L:3});
+ const m=x=>s?8-x:x;T('talang',16,.045,[[m(-.98),6.28,9.5],[m(-.22),5.9,9.5]],{L:3});T('talang',16,.045,[[m(-.22),5.9,9.5],[m(-.22),3.5,9.5]],{L:2});T('talang',16,.045,[[m(-.22),3.5,9.5],[m(-.22),-.5,9.5]],{L:1});T('talang',20,.045,s?[[8.22,-.5,9.5],[8.22,-.55,11.7],[-1,-.7,11.7],[-1,-.7,12.6]]:[[-.22,-.5,9.5],[-1,-.55,9.7],[-1,-.7,11.7]])}
+for(const z of[0,10]){const tr=[[-.07,6.8],[8.07,6.8],[4,yk(4)-.03]];add('sopi',14,'z',tr,z-.055,z+.055,{L:3});for(const s of[-.075,.055])add('plester',18,'z',tr,z+s,z+s+.02,{L:3})}
+/* plafon */
+for(const l of[1,2]){const y=l==1?2.85:6.4,o={L:l+1},R=[[.08,4.42,.08,2.92],[4.58,5.92,.08,2.92],[6.08,7.92,.08,2.92],[.08,4.42,l==1?2.92:3.08,6.52],[l==1?4.42:4.58,l==1?5.84:7.92,3.08,6.52],[.08,4.42,6.68,9.92],[4.58,7.92,6.68,9.92]];
+ for(const[a,b,c,d]of R){B('plafon',21,a,b,y,y+.012,c,d,o);for(let z=c+.2;z<d;z+=.8)B('plafon',21,a,b,y+.012,y+.05,z-.018,z+.018,{...o,v:'#9aa7ad'});for(let z=c+.2;z<d;z+=1.6)T('plafon',21,.008,[[(a+b)/2,y+.05,z],[(a+b)/2,l==1?3.38:6.8,z]],{...o,v:'#9aa7ad'})}}
+/* sanitair */
+for(const[y,l]of[[0,1],[3.55,2]]){const o={L:l};B('sanitair',23,7.3,7.68,y,y+.4,.32,.9,o);B('sanitair',23,7.28,7.7,y,y+.78,.1,.32,o);B('sanitair',23,6.15,6.65,y+.78,y+.9,.09,.5,o);B('sanitair',23,6.34,6.46,y,y+.78,.15,.27,o)}
+/* utilitas */
+const u0={L:0};
+for(const x of[8.95,9.85])for(const z of[-2.05,-1.15])B('toren',17,x-.05,x+.05,-.6,6.3,z-.05,z+.05,{...u0,v:'#6f7d84'});for(const y of[2,4.1,6.2]){for(const z of[-2.05,-1.15])B('toren',17,8.95,9.85,y,y+.08,z-.04,z+.04,{...u0,v:'#6f7d84'});for(const x of[8.95,9.85])B('toren',17,x-.04,x+.04,y,y+.08,-2.05,-1.15,{...u0,v:'#6f7d84'})}
+B('toren',17,8.8,10,6.3,6.36,-2.2,-1,{...u0,v:'#6f7d84'});T('toren',17,.52,[[9.4,6.36,-1.6],[9.4,7.5,-1.6]],{...u0,sm:1});T('toren',17,.2,[[9.4,7.5,-1.6],[9.4,7.62,-1.6]],{...u0,sm:1});
+T('airbersih',17,.03,[[10.2,-.5,14],[10.2,-.5,-1.6],[10.2,7.3,-1.6],[9.9,7.3,-1.6]],u0);T('airbersih',17,.03,[[9.4,6.4,-1.3],[9.4,5.9,-.9],[9.4,-.5,-.9],[7.5,-.5,-.25]],u0);
+T('airbersih',17,.025,[[7.5,-.5,-.15],[7.5,1,-.12],[7.5,1,.13],[6.4,1,.13]],{L:1});T('airbersih',17,.025,[[7.5,1,-.12],[7.5,3.3,-.12]],{L:1});T('airbersih',17,.025,[[7.5,3.3,-.12],[7.5,4.6,-.12],[7.5,4.6,.13],[6.4,4.6,.13]],{L:2});T('airbersih',17,.025,[[7.5,-.5,-.15],[2.2,-.5,-.25],[2.2,1,-.12]],{L:1});B('airbersih',17,10.05,10.35,-.45,-.2,13.9,14.2,u0);
+T('airkotor',17,.055,[[7.5,3.25,.6],[7.72,3.2,.2]],{L:2});T('airkotor',17,.055,[[7.72,3.2,.2],[7.72,-.7,.2]],{L:1});T('airkotor',17,.055,[[7.72,-.7,.2],[7.3,-.85,-1.65]],u0);T('airkotor',17,.055,[[7.5,-.1,.6],[7.72,-.7,.2]],{L:1});
+const bk={v:'#8b8f90'};T('airkotor',17,.045,[[6.8,3.28,1.4],[6.18,3.2,.2]],{L:2,...bk});T('airkotor',17,.045,[[6.18,3.2,.2],[6.18,-.6,.2]],{L:1,...bk});T('airkotor',17,.045,[[6.18,-.6,.2],[6.18,-.65,-.7],[-1.5,-.8,-.7],[-1.5,-1.05,14.6]],{...u0,...bk});T('airkotor',17,.045,[[1.8,.6,-.12],[1.8,-.7,-.5],[1.8,-.72,-.7]],{L:0,...bk});
+{const s=(a,b,c,d,e,f,v)=>B('septik',20,a,b,c,d,e,f,{...u0,v});s(6.2,8.2,-2.4,-2.25,-3,-1.6);s(6.2,6.35,-2.25,-.6,-3,-1.6);s(8.05,8.2,-2.25,-.6,-3,-1.6);s(6.35,8.05,-2.25,-.6,-3,-2.85);s(6.35,8.05,-2.25,-.6,-1.75,-1.6);s(6.95,7.05,-2.25,-.9,-2.85,-1.75);s(6.2,8.2,-.6,-.48,-3,-1.6);s(6.35,8.05,-2.25,-1.1,-2.85,-1.75,'#5d6b48');s(7.4,7.8,-.48,-.27,-2.5,-2.1)}
+T('airkotor',20,.05,[[6.2,-1.05,-2.3],[3.6,-1.15,-2.3]],u0);B('resapan',20,1.6,3.8,-2.1,-.7,-2.9,-1.7,u0);T('sumur',20,.5,[[-1,-2.3,13],[-1,-.33,13]],{...u0,sm:1});T('sumur',20,.55,[[-1,-.33,13],[-1,-.26,13]],{...u0,sm:1});
+/* listrik */
+{const o={L:1},w='#f0a22e';B('listrik',17,4.72,4.95,1.5,1.85,10.08,10.2,{L:1,v:'#e8e8e4'});B('listrik',23,4.58,4.66,1.45,1.8,8.8,9.1,{L:1,v:'#e8e8e4'});T('listrik',17,.018,[[4.85,1.85,10.05],[4.85,2.95,10.05],[4.64,2.95,8.95],[4.64,1.8,8.95]],o);
+for(const l of[1,2]){const y=l==1?2.95:6.48,h=l==1?0:3.55,q={L:l};T('listrik',17,.018,[[4.72,y,8.95],[4.72,y,1.5]],q);if(l==2)T('listrik',17,.018,[[4.64,2.95,8.95],[4.64,6.48,8.95]],q);
+ for(const[x,z]of[[2.25,1.5],[5.3,1.5],[7,1.5],[2.25,4.8],[l==1?5.2:6.2,4.8],[2.25,8.3],[6.25,8.3]]){T('listrik',17,.014,[[4.72,y,z],[x,y,z]],q);T('listrik',23,.11,[[x,l==1?2.8:6.35,z],[x,l==1?2.85:6.4,z]],{L:l,v:'#fff3c4',sm:1})}
+ for(const[x,z]of[[.09,1.5],[.09,3.6],[.09,7.2],[7.9,7.2]]){T('listrik',17,.012,[[x,y,z],[x,h+.3,z]],q);B('listrik',23,x-.02,x+.02,h+.26,h+.36,z-.05,z+.05,{L:l,v:'#fff'})}}}
+/* halaman */
+B('teras',25,4.4,8.1,-.32,-.05,10.1,11.5,u0);B('teras',25,.3,4.1,-.32,-.24,10.3,14.8,{...u0,v:'#bdbab0'});B('teras',25,4.9,6.1,-.32,-.24,11.5,14.8,{...u0,v:'#bdbab0'});
+for(const[a,b]of[[-1.98,.2],[4.2,4.8],[6.2,10.98]]){B('teras',25,a,b,-.5,.55,14.8,14.95,{...u0,v:'#e9e2d2'});B('teras',25,Math.max(a-.02,-1.99),Math.min(b+.02,10.99),.55,.61,14.77,14.98,u0)}
+for(const x of[-1.98,10.83]){B('teras',25,x,x+.15,-.5,.9,-3.98,14.79,{...u0,v:'#e9e2d2'})}B('teras',25,-1.83,10.83,-.5,.9,-3.98,-3.83,{...u0,v:'#e9e2d2'});
+/* sementara: bouwplank dan perancah */
+for(const z of[-1.2,11.2])B('sementara',1,-1.2,9.2,-.06,.1,z-.015,z+.015,{...u0,until:8,v:'#d9a866'});for(const x of[-1.2,9.2])B('sementara',1,x-.015,x+.015,-.06,.1,-1.2,11.2,{...u0,until:8,v:'#d9a866'});
+for(let i=0;i<=6;i++){for(const z of[-1.2,11.2])B('sementara',1,-1.2+i*1.73,-1.14+i*1.73,-.8,.15,z-.03,z+.03,{...u0,until:8,v:'#b98645'});for(const x of[-1.2,9.2])B('sementara',1,x-.03,x+.03,-.8,.15,-1.2+i*2.06,-1.14+i*2.06,{...u0,until:8,v:'#b98645'})}
+for(const x of X)T('sementara',1,.008,[[x,.1,-1.2],[x,.1,11.2]],{...u0,until:8,v:'#d6322a'});for(const z of Z)T('sementara',1,.008,[[-1.2,.1,z],[9.2,.1,z]],{...u0,until:8,v:'#d6322a'});
+for(let x=.5;x<8;x+=1)for(let z=.5;z<11.2;z+=1)if(!(z>10&&x<4.4))T('sementara',9,.03,[[x,-.04,z],[x,3.08,z]],{L:1,until:13,v:'#c69254'});
+/* tulangan: hanya digambar saat dipilih */
+const TL=[];{const t=(r,A,C,L)=>TL.push({id:'tulangan',a:0,A,C,r,L}),kot=(ax,c,y,w,h,at,L)=>{const q=(d,e)=>ax=='y'?[c+d,at,y+e]:ax=='z'?[c+d,y+e,at]:[at,y+e,c+d],a=[[-w,-h],[w,-h],[w,h],[-w,h]];a.forEach((p,i)=>t(.007,q(...p),q(...a[(i+1)%4]),L))};
+ for(const x of X)for(const z of Z)for(const[y0,y1,L]of[[-1.42,3.4,1],[3.4,6.75,2]]){for(const a of[-1,0,1])for(const b of[-1,0,1])if(a||b)t(.012,[x+a*.1,y0,z+b*.1],[x+a*.1,y1,z+b*.1],L);const f=L==1?0:3.5;for(let y=f+.05;y<f+3;y+=(y<f+.6||y>f+2.4)?.075:.09)kot('y',x,z,.115,.115,y,L)}
+ for(const x of X)for(const z of Z){for(let i=-4;i<=4;i++){t(.009,[x+i*.15,-1.42,z-.63],[x+i*.15,-1.42,z+.63],0);t(.009,[x-.63,-1.405,z+i*.15],[x+.63,-1.405,z+i*.15],0)}}
+ const bal=(ax,c,s,e,y0,y1,w,L)=>{const m=(y0+y1)/2,h=(y1-y0)/2-.04;for(const d of[-1,0,1])for(const k of[-1,1]){const p=u=>ax=='z'?[c+d*(w-.02),m+k*(h-.015),u]:[u,m+k*(h-.015),c+d*(w-.02)];t(.011,p(s-.1),p(e+.1),L)}for(let u=s+.05;u<e;u+=(u<s+.8||u>e-.8)?(L==2&&y0<4?.075:.1):.15)kot(ax,c,m,w,h,u,L)};
+ for(const[y0,y1,w,L]of[[-.35,-.05,.07,0],[3.1,3.5,.09,2],[6.5,6.8,.07,2]]){for(const x of X)bent(Z,(s,e)=>bal('z',x,s,e,y0,y1,w,L));for(const z of Z)bent(X,(s,e)=>bal('x',z,s,e,y0,y1,w,L))}
+ for(let x=.1;x<8;x+=.2)for(const[a,b]of(x>5.8&&x<7.9?[[0,3.1],[6.5,10]]:[[0,10]]))t(.006,[x,3.41,a],[x,3.41,b],2);for(let z=.1;z<10;z+=.2)t(.006,[0,3.42,z],[z>3.1&&z<6.5?5.82:8,3.42,z],2)}
+/* tanah: padat, atau berlubang saat galian terbuka */
+const BT={x0:-2,x1:11,z0:-4,z1:15},GAL=(()=>{const br=(A,a,b)=>[...new Set([a,b,...A.flatMap(v=>[v-.9,v-.45,v+.45,v+.9])])].sort((p,q)=>p-q),bx=br(X,BT.x0,BT.x1),bz=br(Z,BT.z0,BT.z1),near=(A,v,d)=>A.some(a=>Math.abs(a-v)<d),o=[];let vol=0;
+ const lay=(y0,y1,hole,v)=>{for(let j=1;j<bz.length;j++){const z=(bz[j]+bz[j-1])/2;let s=null;for(let i=1;i<=bx.length;i++){const end=i==bx.length,x=end?0:(bx[i]+bx[i-1])/2,h=!end&&hole(x,z);if(h)vol+=(bx[i]-bx[i-1])*(bz[j]-bz[j-1])*(y1-y0);if(!end&&!h){s??=bx[i-1]}else if(s!=null){o.push([s,bx[i-1],y0,y1,bz[j-1],bz[j],v]);s=null}}}};
+ const pit=(x,z)=>near(X,x,.9)&&near(Z,z,.9),tr=(x,z)=>pit(x,z)||(near(X,x,.45)&&z>-.45&&z<10.45)||(near(Z,z,.45)&&x>-.45&&x<8.45);
+ lay(-.95,-.3,tr,'#93764c');lay(-1.6,-.95,pit,'#a58a62');o.push([BT.x0,BT.x1,-2.9,-1.6,BT.z0,BT.z1,'#8f7a5c']);
+ return{vol,p:o.map(([a,b,c,d,e,f,v])=>({id:'tanah',a:0,ax:'z',p:[[a,c],[b,c],[b,d],[a,d]],e0:e,e1:f,L:0,v}))}})();
+const TNH=[[-.95,-.3,'#93764c'],[-1.6,-.95,'#a58a62'],[-2.9,-1.6,'#8f7a5c']].map(([a,b,v])=>({id:'tanah',a:0,ax:'z',p:[[BT.x0,a],[BT.x1,a],[BT.x1,b],[BT.x0,b]],e0:BT.z0,e1:BT.z1,L:0,v}));
+const RMP={id:'tanah',a:25,ax:'z',p:[[BT.x0,-.3],[BT.x1,-.3],[BT.x1,-.27],[BT.x0,-.27]],e0:BT.z0,e1:BT.z1,L:0,v:'#7f9f55'};
+/* volume dan irisan */
+const luas=p=>Math.abs(p.reduce((s,a,i)=>{const c=p[(i+1)%p.length];return s+a[0]*c[1]-c[0]*a[1]},0)/2);
+const vol=(id,a,ex)=>PR.reduce((s,p)=>p.p&&p.id==id&&(!a||p.a==a)&&(!ex||ex(p))?s+luas(p.p)*(p.e1-p.e0):s,0);
+const span=(p,k,v)=>{const r=[];p.forEach((a,i)=>{const b=p[(i+1)%p.length];if((a[k]<=v)!=(b[k]<=v))r.push(a[1-k]+(b[1-k]-a[1-k])*(v-a[k])/(b[k]-a[k]))});r.sort((x,y)=>x-y);const o=[];for(let i=1;i<r.length;i+=2)o.push([r[i-1],r[i]]);return o};
+const URUT=['tanah','pasir','rabat','batukali','telapak','septik','resapan','sloof','pelat','balok','ring','lantai','tangga','plester','bata','sopi','praktis','latei','kolom','plafon','kuda','reng','genteng'],pri=id=>URUT.indexOf(id)+1;
+/* volume tiap kegiatan */
+const am=2*(4.85/Math.cos(Math.PI/6))*11.6,bukaan=PR.filter(p=>p.id=='jendela'||p.id=='pintu').reduce((s,p)=>s+(Math.max(p.p[1][0]-p.p[0][0],p.e1-p.e0)+.12)*(p.p[2][1]-p.p[1][1]+.09),0);
+const vplaf=vol('plafon',21,p=>!p.v)/.012,vker=vol('lantai',22,p=>p.L==1)/.04+vol('lantai',22,p=>p.L==2)/.05,vples=vol('plester')/.02;
+const VK=[1,GAL.vol,vol('pasir'),vol('telapak'),vol('batukali'),vol('sloof'),7.8*9.8,vol('kolom',8),vol('pelat')+vol('balok')+vol('balkon',9),vol('tangga',10),vol('kolom',11),vol('ring'),vol('bata',13)/.11,(vol('bata',14)+vol('sopi'))/.11,am,am,1,vples,bukaan,1,vplaf,vker,1,vples+vplaf,1,1];
+const $=i=>document.getElementById(i),cl=(v,a,b)=>Math.min(b,Math.max(a,v)),fmt=(v,d=0)=>v.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d}),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const sm=t=>{t=cl(t,0,1);return t*t*(3-2*t)},tenang=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* ===== Keadaan model ===== */
+const S={ax:'z',cut:null,e:0,sel:null,ghost:false,mode:'jelajah',done:null,prog:new Set()};
+let rebuild=()=>{},paint=()=>{},fly=()=>{},resize=()=>{};
+const ada=a=>!a||!S.done||S.done.has(a)||S.prog.has(a),tampak=p=>ada(p.a)&&(p.until?!!S.done&&!ada(p.until):true);
+try{ if(!window.THREE)throw 0;
+const stage=$('stage'),R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;stage.append(R.domElement);
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(34,1,.3,300),ct=new THREE.OrbitControls(cam,R.domElement);let dirty=true;
+Object.assign(ct,{enableDamping:true,dampingFactor:.09,minDistance:3,maxDistance:80,maxPolarAngle:1.75});cam.position.set(16,11,27);ct.target.set(4,3,5);
+const V=h=>new THREE.Color(h).convertSRGBToLinear(),v3=(x,y,z)=>new THREE.Vector3(x,y,z);
+const hemi=new THREE.HemisphereLight(0xe4eff6,0xa39478,.66),sun=new THREE.DirectionalLight(0xfff1dc,.98);sun.position.set(17,24,24);sun.target.position.set(4,1,5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-15,right:15,top:15,bottom:-15,near:4,far:70});sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;sc.add(hemi,sun,sun.target);
+const tema=()=>{sc.background=new THREE.Color(getComputedStyle(stage).backgroundColor);dirty=true};tema();
+new MutationObserver(tema).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',tema);
+/* bahan: pola bata, keramik, dan butiran dihitung dari koordinat dunia */
+const mats={},POLA={bata:1,sopi:1,lantai:2},HALUS=new Set(['pintu','kusen','sanitair','lisplang','kuda','reng','airbersih','airkotor','listrik','toren']);
+function mat(id,hex,prog){const k=id+hex+(prog?'p':'');if(mats[k])return mats[k];const gl=id=='jendela',m=new THREE.MeshStandardMaterial({color:V(prog?'#f0a22e':hex),roughness:gl?.12:.9,side:2,transparent:gl,opacity:gl?.45:1,depthWrite:!gl}),pol=POLA[id]||0,gr=HALUS.has(id)||gl?0:id=='tanah'||id=='batukali'||id=='resapan'?.5:.13;
+ m.userData={id,base:m.color.clone(),op:gl?.45:1,vis:m.opacity};
+ m.onBeforeCompile=s=>{s.vertexShader='varying vec3 vW;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvW=transformed;');
+ s.fragmentShader='varying vec3 vW;float hs(vec3 p){return fract(sin(dot(p,vec3(12.99,78.23,37.72)))*43758.5);}float ns(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(hs(i),hs(i+vec3(1,0,0)),f.x),mix(hs(i+vec3(0,1,0)),hs(i+vec3(1,1,0)),f.x),f.y),mix(mix(hs(i+vec3(0,0,1)),hs(i+vec3(1,0,1)),f.x),mix(hs(i+vec3(0,1,1)),hs(i+vec3(1,1,1)),f.x),f.y),f.z);}\n'+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+(gr?`diffuseColor.rgb*=1.+${gr.toFixed(2)}*(ns(vW*14.)+.7*ns(vW*3.)-.85);`:'')+
+ (pol==1?'{float r=vW.y/.065,u=(vW.x+vW.z)/.24+.5*mod(floor(r),2.);float w=clamp(1.-fwidth(r)*1.6,0.,1.);float b=max(step(.84,fract(r)),step(.95,fract(u)));diffuseColor.rgb=mix(diffuseColor.rgb*(1.+.25*w*(hs(vec3(floor(r),floor(u),1.))-.5)),vec3(.62,.58,.52),b*w*.75);}':pol==2?'{vec2 g=vW.xz/.4;float w=clamp(1.-fwidth(g.x)*4.,0.,1.);diffuseColor.rgb*=1.-.35*w*max(step(.975,fract(g.x)),step(.975,fract(g.y)));}':''))};
+ m.customProgramCacheKey=()=>gr+'|'+pol;return mats[k]=m}
+const grp=new THREE.Group();sc.add(grp);
+/* potong poligon pada koordinat pertama <= c */
+const clip=(p,c)=>{const o=[];p.forEach((a,i)=>{const b=p[(i+1)%p.length],ia=a[0]<=c,ib=b[0]<=c;if(ia)o.push(a);if(ia!=ib){const t=(c-a[0])/(b[0]-a[0]);o.push([c,a[1]+t*(b[1]-a[1])])}});return o};
+function pris(q,p,v){let{e0,e1}=q,pg=q.p;if(S.cut!==null){const c=S.cut+pri(q.id)*.0012;if(q.ax==S.ax){if(e0>=S.cut)return;e1=Math.min(e1,c)}else{if(pg.some(a=>a[0]>c)){pg=clip(pg,c);if(pg.length<3)return}}}
+ const dy=S.e*q.L,at=q.ax=='z'?(a,e)=>v.push(a[0],a[1]+dy,e):(a,e)=>v.push(e,a[1]+dy,a[0]);
+ for(let i=0;i<pg.length;i++){const a=pg[i],b=pg[(i+1)%pg.length];if(a[0]==b[0]&&a[1]==b[1])continue;at(a,e0);at(b,e0);at(b,e1);at(a,e0);at(b,e1);at(a,e1)}
+ for(const t of pg.length==3?[[0,1,2]]:pg.length==4&&pg===q.p?[[0,1,2],[0,2,3]]:THREE.ShapeUtils.triangulateShape(pg.map(a=>new THREE.Vector2(...a)),[]))for(const e of[e0,e1])for(const i of t)at(pg[i],e)}
+const kx=S0=>S0=='z'?2:0;
+function pipa(q,v){let A=q.A,C=q.C;if(S.cut!==null){const k=kx(S.ax),c=S.cut+.02;if(A[k]>c&&C[k]>c)return;if(A[k]>c||C[k]>c){const t=(c-A[k])/(C[k]-A[k]),M=A.map((a,i)=>a+t*(C[i]-a));if(A[k]>c)A=M;else C=M}}
+ const d=v3(C[0]-A[0],C[1]-A[1],C[2]-A[2]);if(d.length()<1e-4)return;d.normalize();const u=Math.abs(d.y)>.9?v3(1,0,0):v3(0,1,0),a=u.clone().cross(d).normalize(),b=d.clone().cross(a),n=q.sm?28:q.r<.015?4:8,dy=S.e*q.L,P_=(E,i)=>{const t=i/n*6.2832,c=Math.cos(t)*q.r,s=Math.sin(t)*q.r;return[E[0]+a.x*c+b.x*s,E[1]+a.y*c+b.y*s+dy,E[2]+a.z*c+b.z*s]};
+ for(let i=0;i<n;i++){const p=P_(A,i),r=P_(A,i+1),s=P_(C,i+1),t=P_(C,i);v.push(...p,...r,...s,...p,...s,...t);if(q.r>.04){v.push(...p,A[0],A[1]+dy,A[2],...r,...t,...s,C[0],C[1]+dy,C[2])}}}
+const cat=()=>!S.done||S.done.has(24)||S.prog.has(24);
+rebuild=()=>{grp.children.slice().forEach(o=>{grp.remove(o);o.geometry.dispose()});const bk=new Map(),lubang=S.done&&ada(2)&&!S.done.has(7);
+ const isi=[...(lubang?GAL.p:TNH),RMP,...PR,...(S.sel=='tulangan'?TL:[])];
+ for(const q of isi){if(!tampak(q))continue;const pr=S.done&&S.prog.has(q.a)&&!(q.until),hex=q.id=='plester'?(cat()?'#efe9da':'#b7b5ae'):q.v||by[q.id].c,k=q.id+hex+(pr?'p':'');let b=bk.get(k);if(!b)bk.set(k,b={id:q.id,hex,pr,v:[]});q.p?pris(q,0,b.v):pipa(q,b.v)}
+ for(const b of bk.values()){if(!b.v.length)continue;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(b.v,3));g.computeVertexNormals();const o=new THREE.Mesh(g,mat(b.id,b.hex,b.pr));o.userData.id=b.id;o.castShadow=b.id!='jendela';o.receiveShadow=true;grp.add(o)}
+ paint()};
+paint=()=>{for(const o of grp.children){const m=o.material,u=m.userData,s=S.sel,on=s==u.id,gh=S.ghost&&s&&!on;m.color.copy(u.base);m.emissive.copy(V(on?'#ff5a1f':'#000'));m.emissiveIntensity=on?.28:0;if(on)m.color.lerp(V('#f0561c'),.75);const op=gh?(u.id=='tanah'?.1:.075):on&&u.id=='jendela'?.8:u.op;m.transparent=op<1;m.opacity=op;m.depthWrite=op>.95;o.castShadow=!gh&&u.id!='jendela';o.renderOrder=gh?2:u.id=='jendela'?1:0}dirty=true};
+let tw=null;fly=(p,t,ms=1400)=>{const a=stage.clientWidth/stage.clientHeight||1,k=Math.max(1,1.25/a),P1=v3(...p),T1=v3(...t);P1.sub(T1).multiplyScalar(k).add(T1);tw={a:cam.position.clone(),b:ct.target.clone(),P1,T1,t0:performance.now(),ms:tenang?1:ms};dirty=true};
+ct.addEventListener('start',()=>tw=null);ct.addEventListener('change',()=>dirty=true);
+resize=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();dirty=true};const ro=new ResizeObserver(resize);ro.observe(stage);
+(function loop(){requestAnimationFrame(loop);if($('tiga').hidden)return;if(tw){const u=sm((performance.now()-tw.t0)/tw.ms);cam.position.lerpVectors(tw.a,tw.P1,u);ct.target.lerpVectors(tw.b,tw.T1,u);dirty=true;if(u>=1)tw=null}ct.update();if(dirty){dirty=false;R.render(sc,cam)}})();
+let dn;const ray=new THREE.Raycaster();R.domElement.addEventListener('pointerdown',e=>dn=[e.clientX,e.clientY]);
+R.domElement.addEventListener('pointerup',e=>{if(S.mode!='jelajah'||!dn||Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>6)return;const r=R.domElement.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),cam);
+ const h=ray.intersectObjects(grp.children.filter(o=>by[o.userData.id]&&!(S.ghost&&o.userData.id!=S.sel)));if(h[0])pilih(h[0].object.userData.id,false);else if(S.ghost)lepas()});
+$('wait').hidden=true}catch(e){console.error(e);$('wait').textContent='Model 3D tidak dapat dibuka di peramban ini. Menu Denah, Beban, Jadwal, dan Kurva S tetap bisa dipakai.'}
+/* ===== Jelajah ===== */
+const HOME=[[18,11.5,31],[4,2.6,5]],NEAR={telapak:[[14,5,24],[4,-.6,5]],batukali:[[14,6,22],[4,-.4,5]],pasir:[[14,3,24],[4,-1,5]],sloof:[[14,8,22],[4,0,5]],rabat:[[14,9,22],[4,0,5]],tangga:[[16,6,14],[6.8,1.8,4.8]],balkon:[[11,6,20],[6.2,3.6,10.6]],kuda:[[16,13,20],[4,7.6,5]],reng:[[16,14,20],[4,7.8,5]],genteng:[[17,16,22],[4,7.6,5]],nok:[[13,14,18],[4,9,5]],lisplang:[[14,9,22],[4,7,5]],sopi:[[8,9,24],[4,7.8,9]],talang:[[16,9,24],[5,3,8]],ring:[[15,12,20],[4,6.6,5]],toren:[[20,9,9],[9.4,4,-1.6]],septik:[[12,3,-14],[7,-1.4,-2.2]],resapan:[[7,4,-14],[3,-1.4,-2.2]],airkotor:[[17,5,-13],[5.5,1,0]],airbersih:[[18,8,-14],[7,2,1]],sanitair:[[14,8,-9],[6.8,2.5,.8]],sumur:[[-9,5,24],[-1,-1,12.5]],teras:[[13,8,29],[4.5,.5,11.5]],tanah:[[17,5,27],[4,-1,5]],pintu:[[12,5,24],[5,2,8]],tulangan:[[14,7,21],[4,2.4,5]],listrik:[[13,8,20],[4,3,5]]};
+function kartu(id){const p=by[id];$('info').innerHTML=p?`<h2>${p.n}</h2><p class="soft" lang="en">${p.en}</p><p>${p.f}</p><dl><dt>Bahan dan ciri</dt><dd>${p.m}</dd><dt>Bila gagal</dt><dd>${p.x}</dd></dl>`:'<h2>Pilih satu bagian</h2><p style="margin:8px 0 0">Klik model atau pilih nama di daftar untuk membaca tugas, bahan, dan akibat bila bagian itu gagal.</p>';
+ document.querySelectorAll('#daftar button').forEach(b=>b.classList.toggle('on',b.dataset.id==id))}
+function pilih(id,go=true){const tl=S.sel=='tulangan'||id=='tulangan';S.sel=id;S.ghost=go&&!!by[id].in;if(go&&(S.cut!==null||S.e)){S.cut=null;S.e=0;$('urai').value=0;ui();rebuild()}else tl?rebuild():paint();kartu(id);if(go)fly(...(NEAR[id]||[[15,9,23],[4,2.8,5]]));if(innerWidth<861&&go)$('panel').scrollIntoView({block:'start'})}
+function lepas(){const t=S.sel=='tulangan';S.sel=null;S.ghost=false;kartu();t?rebuild():paint()}
+const cutV=()=>S.ax=='z'?+$('cut').value/100*12-1:+$('cut').value/100*10-1;
+function ui(){const c=S.cut!==null;$('bUtuh').classList.toggle('on',!c);$('bZ').classList.toggle('on',c&&S.ax=='z');$('bX').classList.toggle('on',c&&S.ax=='x');$('cut').disabled=!c;$('cutO').textContent=c?fmt(S.cut,1)+' m dari '+(S.ax=='z'?'dinding belakang':'dinding kiri'):'(tidak dipotong)';$('uraiO').textContent=S.e?fmt(S.e,1)+' m':'(rapat)'}
+$('daftar').innerHTML=G.map((g,i)=>`<li><h3>${g}</h3></li>`+P.filter(p=>p.g==i).map(p=>`<li><button data-id="${p.id}"><i style="background:${p.c}${p.id=='sanitair'||p.id=='plafon'?';border:1px solid var(--line)':''}"></i>${p.n}</button></li>`).join('')).join('');
+$('daftar').onclick=e=>{const b=e.target.closest('button');if(b)pilih(b.dataset.id)};
+function potong(ax){S.ax=ax;S.sel=null;S.ghost=false;kartu();S.cut=cutV();ui();rebuild();fly(...(ax=='z'?[[9,8.5,29],[4,2.6,3]]:[[27,8.5,10.5],[2.5,2.6,5]]))}
+$('bUtuh').onclick=()=>{S.cut=null;ui();lepas();rebuild();fly(...HOME)};$('bZ').onclick=()=>potong('z');$('bX').onclick=()=>potong('x');$('bSemua').onclick=lepas;
+let rq;const later=()=>{cancelAnimationFrame(rq);rq=requestAnimationFrame(rebuild)};
+$('cut').oninput=()=>{S.cut=cutV();ui();later()};$('urai').oninput=e=>{const m=S.e,v=+e.target.value;S.e=v;ui();later();if(S.cut===null&&(m<.5)!=(v<.5))fly(...(v<.5?HOME:[[23,15,40],[4,6,5]]))};
+/* ===== Jadwal: keadaan dan hitungan CPM ===== */
+const AWAL=()=>({v:1,mulai:'2027-01-04',hk:6,lb0:'2027-03-08',lb1:'2027-03-20',d:K0.map(k=>k[1]),p:K0.map(k=>k[2]),h:K0.map(k=>k[4]),real:null,mst:10,late:false});
+let J=AWAL(),H;const cek=o=>o&&o.v==1&&[o.d,o.p,o.h].every(a=>Array.isArray(a)&&a.length==K0.length);
+try{const o=window.claude?.hot?.data?.J||JSON.parse(localStorage.getItem('rumah2lt')||'null');if(cek(o))J={...J,...o}}catch(e){}
+const simpan=()=>{try{localStorage.setItem('rumah2lt',JSON.stringify(J))}catch(e){}try{window.claude?.hot?.snapshot?.(()=>({J}))}catch(e){}};
+const D1=864e5,tgl=s=>{const[a,b,c]=s.split('-').map(Number);return Date.UTC(a,b-1,c)},iso=t=>new Date(t).toISOString().slice(0,10),BL=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],td=(t,y)=>{const d=new Date(t);return d.getUTCDate()+' '+BL[d.getUTCMonth()]+(y?' '+d.getUTCFullYear():'')};
+function urai(s,i){const o=[];for(const t of s.split(/[;,]/).map(x=>x.trim()).filter(Boolean)){const m=/^(\d+)\s*(FS|SS|FF)?\s*([+-]\s*\d+)?$/i.exec(t);if(!m)throw`Kegiatan ${i+1}: “${t}” tidak dikenali. Contoh yang benar: 9FS+14.`;const k=m[1]-1;if(k<0||k>=K0.length||k==i)throw`Kegiatan ${i+1}: nomor pendahulu ${m[1]} tidak berlaku.`;o.push({k,t:(m[2]||'FS').toUpperCase(),g:+(m[3]||'0').replace(/\s/g,'')})}return o}
+function hitung(j){const n=K0.length,d=j.d,pr=j.p.map(urai),ord=[],st=Array(n).fill(0),go=(i)=>{if(st[i]==1)throw`Hubungan kerja melingkar di kegiatan ${i+1}. Putuskan salah satu hubungannya.`;if(st[i])return;st[i]=1;pr[i].forEach(q=>go(q.k));st[i]=2;ord.push(i)};for(let i=0;i<n;i++)go(i);
+ const ES=[],EF=[],LS=[],LF=[];for(const i of ord){ES[i]=Math.max(0,...pr[i].map(q=>q.t=='FS'?EF[q.k]+q.g:q.t=='SS'?ES[q.k]+q.g:EF[q.k]+q.g-d[i]));EF[i]=ES[i]+d[i]}
+ const T=Math.max(...EF);LF.push(...Array(n).fill(T));for(const i of ord.slice().reverse()){LS[i]=LF[i]-d[i];for(const q of pr[i])LF[q.k]=Math.min(LF[q.k],q.t=='FS'?LS[i]-q.g:q.t=='SS'?LS[i]-q.g+d[q.k]:LF[i]-q.g)}
+ const lib=new Set(LIBUR.map(tgl)),a=j.lb0&&j.lb1?[tgl(j.lb0),tgl(j.lb1)]:[1,0],kerja=t=>{const w=new Date(t).getUTCDay();return(j.hk==7||w!=0&&(j.hk==6||w!=6))&&!lib.has(t)&&!(t>=a[0]&&t<=a[1])};
+ const hari=[];let t=tgl(j.mulai);for(let g=0;hari.length<=T&&g<6000;g++,t+=D1)if(kerja(t))hari.push(t);
+ const w0=tgl(j.mulai)-((new Date(tgl(j.mulai)).getUTCDay()+6)%7)*D1,mg=t=>Math.floor((t-w0)/D1/7),W=mg(hari[T-1])+1;
+ const by_=VK.map((v,i)=>v*j.h[i]),tot=by_.reduce((x,y)=>x+y,0),b=by_.map(x=>tot?x/tot*100:0),sel=b.map(()=>Array(W).fill(0)),selL=Array(W).fill(0);
+ for(let i=0;i<n;i++)for(let k=0;k<d[i];k++){sel[i][mg(hari[ES[i]+k])]+=b[i]/d[i];selL[mg(hari[LS[i]+k])]+=b[i]/d[i]}
+ const kum=f=>{let s=0;return Array.from({length:W},(_,w)=>s+=f(w))};
+ return{pr,ES,EF,LS,LF,T,W,w0,hari,kerja,b,biaya:by_,tot,sel,PV:kum(w=>sel.reduce((s,r)=>s+r[w],0)),PL:kum(w=>selL[w]),fl:LS.map((l,i)=>l-ES[i]),mg}}
+function ulang(){try{H=hitung(J);$('err').textContent='';return true}catch(e){if(typeof e!='string')console.error(e);$('err').textContent=typeof e=='string'?e+' Hasil di bawah masih memakai jadwal sebelumnya.':'Jadwal tidak dapat dihitung. Periksa isian terakhir.';return false}}
+if(!ulang()){J=AWAL();ulang()}
+if(!J.real){const f=[1,1.05,.98,1,.96,.93,.9,.88,.87,.88];J.real=H.PV.slice(0,10).map((v,i)=>Math.round(v*f[i]*10)/10)}
+/* ===== Bangun: keadaan lapangan pada akhir minggu w ===== */
+let bw=0,bi=0,tick;const akhir=k=>H.mg(H.hari[H.EF[k-1]-1])+1,mgT=()=>BGN.map(b=>akhir(b[2]));
+function minggu(w,i){const M=mgT();bw=cl(w,0,H.W);$('wk').max=H.W;$('wk').value=bw;const lim=H.w0+bw*7*D1;S.done=new Set();S.prog=new Set();
+ K0.forEach((_,k)=>{if(bw&&H.hari[H.EF[k]-1]<lim)S.done.add(k+1);else if(bw&&H.hari[H.ES[k]]<lim)S.prog.add(k+1)});
+ bi=i??Math.max(0,M.findIndex(m=>m>=bw));if(i==null&&bw>=Math.max(...M))bi=BGN.length-1;const b=BGN[bi];$('bj').textContent=b[0];$('bt').textContent=b[1];
+ [...$('steps').children].forEach((e,k)=>e.className=k==bi?'now':M[k]<=bw?'done':'');$('bp').disabled=!bi;$('bn').disabled=bi==BGN.length-1;
+ $('wkO').textContent=bw+' dari '+H.W;const nm=s=>[...s].map(k=>K0[k-1][0]).join(', ')||'Tidak ada';
+ $('bq').innerHTML=`<dt>Tanggal</dt><dd>${bw?td(lim-D1,1):td(tgl(J.mulai),1)+', sebelum mulai'}</dd><dt>Kemajuan rencana</dt><dd class="num">${fmt(bw?H.PV[bw-1]:0,1)}%</dd><dt>Sedang berjalan</dt><dd>${nm(S.prog)}</dd>`;S.cut=null;S.sel=null;S.ghost=false;rebuild()}
+$('steps').innerHTML=BGN.map((b,i)=>`<button data-i="${i}" aria-label="Tahap ${i+1}: ${b[0]}"></button>`).join('');
+const SUD=[[[16,14,24],[4,0,5]],[[14,16,20],[4,-.6,5]],[[14,16,20],[4,-.6,5]],[[14,14,22],[4,0,5]]];
+const tahap=i=>{henti();minggu(mgT()[i],i);fly(...(SUD[i]||(i<8?[[17,12,25],[4,2.5,5]]:HOME)))};
+const henti=()=>{clearInterval(tick);tick=null;$('bplay').textContent='Putar'};
+$('steps').onclick=e=>e.target.dataset.i&&tahap(+e.target.dataset.i);$('bp').onclick=()=>tahap(bi-1);$('bn').onclick=()=>tahap(bi+1);$('wk').oninput=e=>{henti();minggu(+e.target.value)};
+$('bplay').onclick=()=>{if(tick)return henti();if(bw>=H.W)minggu(0);fly([18,14,27],[4,2.4,5]);$('bplay').textContent='Jeda';tick=setInterval(()=>{if(bw>=H.W)return henti();minggu(bw+1)},900)};
+/* ===== Kuis ===== */
+let qi=[],qk,qb=0,qt=0,qd=false;const aduk=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+function soal(){if(!qi.length)qi=aduk(P.map(p=>p.id));qk=qi.pop();qd=false;S.sel=qk;S.cut=null;S.ghost=!!by[qk].in;rebuild();fly(...(NEAR[qk]||[[15,9,23],[4,2.8,5]]));
+ $('opt').innerHTML=aduk([qk,...aduk(P.map(p=>p.id).filter(i=>i!=qk)).slice(0,3)]).map(i=>`<button data-id="${i}">${by[i].n}</button>`).join('');$('fb').textContent='';$('qn').hidden=true}
+$('opt').onclick=e=>{const id=e.target.dataset.id;if(!id||qd)return;qd=true;qt++;if(id==qk)qb++;else e.target.className='no';$('opt').querySelector(`[data-id=${qk}]`).className='ok';$('skor').textContent=qb+' / '+qt;$('fb').textContent=(id==qk?'Benar. ':'Jawabannya '+by[qk].n.toLowerCase()+'. ')+by[qk].f;$('qn').hidden=false};$('qn').onclick=soal;
+/* ===== Gambar 2D ===== */
+const r2=v=>v.toFixed(3),tx=(x,y,s,a='middle',z=.26,e='')=>`<text x="${r2(x)}" y="${r2(y)}" text-anchor="${a}" font-size="${z}" ${e}>${s}</text>`,ln=(a,b,c,d,e='class="d"')=>`<line x1="${r2(a)}" y1="${r2(b)}" x2="${r2(c)}" y2="${r2(d)}" ${e}/>`;
+const zf=(q,s)=>`<g class="z" data-id="${q.id}" fill="${q.v||by[q.id].c}"><title>${by[q.id].n}</title>${s}</g>`,rc=(x,y,w,h)=>`<rect x="${r2(x)}" y="${r2(y)}" width="${r2(w)}" height="${r2(h)}"/>`;
+const padat=PR.filter(q=>q.p&&!q.until).sort((a,b)=>pri(a.id)-pri(b.id));
+function denah(l){const h=l==1?1.25:4.95,ok=new Set(['bata','plester','kolom','praktis','jendela','pintu','kusen']);let s='<rect x="-.08" y="-.08" width="8.16" height="10.16" fill="var(--room)"/>';
+ for(const q of padat)if(q.id=='tangga'&&q.a==10&&q.ax=='x'){s+=`<rect class="z" data-id="tangga" x="${q.e0}" y="3.125" width="${q.e1-q.e0}" height="3.32" fill="${by.tangga.c}" opacity=".35"/>`;for(let i=0;i<10;i++){const z=4.1+.26*i;s+=ln(q.e0,z,q.e1,z,'stroke="var(--ink)" stroke-width=".015"')}}
+ for(const q of padat){if(!ok.has(q.id)||q.L!=l)continue;for(const[a,b]of span(q.p,1,h))s+=zf(q,q.ax=='z'?rc(a,q.e0,b-a,q.e1-q.e0):rc(q.e0,a,q.e1-q.e0,b-a))}
+ const R=l==1?[['Dapur',2.25,1.55],['Cuci',5.25,1.7],['KM',7,1.7],['Ruang keluarga',2.4,4.7],['dan makan',2.4,5.05],['Tidur 1',2.25,8.4],['Tamu',6.25,8.4],['Teras',6.25,10.9]]:[['Tidur 3',2.25,1.55],['Selasar',5.25,1.7],['KM',7,1.7],['Tidur 2',2.25,4.85],['Tidur utama',2.25,8.4],['Keluarga atas',6.25,8.4],['Balkon',6.25,10.85]];
+ s+=l==1?`<rect x="4.4" y="10.1" width="3.7" height="1.4" fill="none" class="d"/>`:`<rect x="4.35" y="10.1" width="3.8" height="1.15" fill="none" class="d"/>`;
+ s+=R.map(([n,x,y])=>tx(x,y,n,'middle',.29)).join('')+tx(l==1?6.33:7.4,6.8,l==1?'Naik':'Turun','middle',.26);
+ X.forEach((x,i)=>{s+=ln(x,-1.25,x,-.3)+`<circle class="d" cx="${x}" cy="-1.5" r=".25"/>`+tx(x,-1.41,'ABC'[i])});Z.forEach((z,i)=>{s+=ln(-1.25,z,-.3,z)+`<circle class="d" cx="-1.5" cy="${z}" r=".25"/>`+tx(-1.5,z+.09,i+1)});
+ const dm=(a,b)=>fmt((b-a),2);bentX((a,b)=>{s+=ln(a,-.7,b,-.7)+tx((a+b)/2,-.78,dm(a,b))});Z.slice(1).forEach((b,i)=>{const a=Z[i];s+=ln(-.7,a,-.7,b)+tx(-.8,(a+b)/2,dm(a,b),'middle',.26,`transform="rotate(-90 -.8 ${(a+b)/2})"`)});
+ return`<svg viewBox="-2 -2 10.6 13.8" role="img" aria-label="Denah lantai ${l}">${s}</svg>`}
+const bentX=f=>X.slice(1).forEach((b,i)=>f(X[i],b));
+/* penampang vertikal dari prisma yang sama; k='z' dilihat dari depan, 'x' dari kanan dengan depan di kiri */
+function iris(k,c,skip=[]){const u=k=='z'?v=>v:v=>10-v,w=k=='z'?[-2,11]:[-5,14];let s=[[-.95,-.3,'#93764c'],[-1.6,-.95,'#a58a62'],[-2.9,-1.6,'#8f7a5c']].map(([a,b,v])=>`<rect x="${w[0]}" y="${-b}" width="${w[1]-w[0]}" height="${b-a}" fill="${v}"/>`).join('')+`<rect x="0" y="-6.8" width="${k=='z'?8:10}" height="6.8" fill="var(--room)"/>`;
+ for(const q of padat){if(skip.includes(q.id)||q.L==0&&q.id=='toren')continue;if(q.ax==k){if(q.e0<=c&&q.e1>=c||q.id=='kuda'&&k=='z'&&Math.abs((q.e0+q.e1)/2-c)<.555)s+=zf(q,`<polygon points="${q.p.map(a=>r2(u(a[0]))+','+r2(-a[1])).join(' ')}"/>`)}else for(const[a,b]of span(q.p,0,c)){const x0=Math.min(u(q.e0),u(q.e1));s+=zf(q,rc(x0,-b,q.e1-q.e0,b-a))}}
+ return s}
+function pot(k,c){const a=k=='z'?-1.9:-2.6,s=iris(k,c),el=[[0,'±0,00'],[3.5,'+3,50'],[6.8,'+6,80'],[9.15,'+9,15'],[-1.5,'−1,50']];const fz=k=='z'?.34:.42,x0=k=='z'?-4.3:-5,x1=k=='z'?11:14;
+ return`<svg viewBox="${x0} -10 ${x1-x0} 13" role="img" aria-label="Potongan">${s}${el.map(([y,t])=>ln(a-.9,-y,a+.6,-y)+tx(a-.95,-y+.09,t,'end',fz)).join('')}${k=='x'?tx(1,-9.4,'Depan','middle',.42)+tx(9.4,-9.4,'Belakang','middle',.42):''}</svg>`}
+$('dn1').innerHTML=denah(1);$('dn2').innerHTML=denah(2);
+const gpz=()=>{const v=+$('pz').value;$('pzO').textContent=fmt(v,1)+' m';$('ptz').innerHTML=pot('z',v)},gpx=()=>{const v=+$('px').value;$('pxO').textContent=fmt(v,1)+' m';$('ptx').innerHTML=pot('x',v)};$('pz').oninput=gpz;$('px').oninput=gpx;gpz();gpx();
+let want=null;document.querySelector('[data-s=denah]').addEventListener('click',e=>{const g=e.target.closest('[data-id]');if(g){want=g.dataset.id;location.hash='jelajah'}});
+const tb=a=>a.map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td></tr>`).join('');
+$('tD').innerHTML=tb([['Ukuran denah, as ke as','8,00 × 10,00 m'],['Luas lantai 1 dan 2, tanpa lubang tangga',fmt(80+80-2.025*3.35,0)+' m²'],['Tinggi lantai ke lantai','3,50 m'],['Kolom utama','12 buah, 30 × 30 cm'],['Balok lantai','25 × 40 cm'],['Pelat lantai 2','12 cm'],['Pondasi telapak','1,40 × 1,40 × 0,30 m'],['Kemiringan atap','30°']]);
+$('tV').innerHTML=tb([['Galian pondasi',fmt(VK[1],1)+' m³'],['Pondasi telapak dan pedestal',fmt(VK[3],1)+' m³'],['Pondasi batu kali',fmt(VK[4],1)+' m³'],['Sloof',fmt(VK[5],1)+' m³'],['Kolom utama',fmt(VK[7]+VK[10],1)+' m³'],['Balok, pelat, balkon',fmt(VK[8],1)+' m³'],['Tangga dan ring balok',fmt(VK[9]+VK[11],1)+' m³'],['Dinding bata dan sopi-sopi',fmt(VK[12]+VK[13],0)+' m²'],['Plesteran, semua sisi',fmt(VK[17],0)+' m²'],['Bidang atap miring',fmt(VK[14],0)+' m²']]);
+/* ===== Beban kolom ===== */
+let kb=[1,1];const half=(A,i)=>[(i?A[i]-A[i-1]:0)/2,(i<A.length-1?A[i+1]-A[i]:0)/2];
+function beban(){const q=+$('b1').value,ll=+$('b2').value,dw=+$('b3').value,[i,j]=kb,[a,b]=half(X,i),[c,d]=half(Z,j),tx_=a+b,tz=c+d,A=tx_*tz,Lb=tx_+tz;
+ const N=[['Atap dan plafon, termasuk hidup atap',A*(.9+.96),'#b24f2c'],['Dinding lantai 2',Lb*3*dw,'#d08a63'],['Ring balok dan kolom',Lb*.2*.3*24+.09*24*7.9,'#557487'],['Pelat, keramik, balok lantai 2',A*(.12*24+1.3)+Lb*.25*.28*24,'#8fa5b1'],['Beban hidup lantai 2',A*ll,'#2a7fd4']],Ps=N.reduce((s,n)=>s+n[1],0),bt=Math.sqrt(1.1*Ps/q),Bs=Math.ceil(bt*10-1e-9)/10,nama='ABC'[i]+(j+1);
+ $('b1o').textContent=q+' kN/m²';$('b2o').textContent=fmt(ll,2)+' kN/m²';
+ let s=`<rect x="0" y="0" width="8" height="10" fill="var(--room)"/><rect x="${X[i]-a}" y="${Z[j]-c}" width="${tx_}" height="${tz}" fill="var(--air)" opacity=".45"/>`;for(const x of X)s+=ln(x,0,x,10);for(const z of Z)s+=ln(0,z,8,z);
+ X.forEach((x,p)=>Z.forEach((z,r)=>{const on=p==i&&r==j;s+=`<g class="z" tabindex="0" role="button" aria-label="Kolom ${'ABC'[p]}${r+1}" data-k="${p},${r}"><circle cx="${x}" cy="${z}" r=".62" fill="transparent"/><rect x="${x-.27}" y="${z-.27}" width=".54" height=".54" fill="${on?'var(--clay)':'var(--ink)'}"/></g>`}));
+ X.forEach((x,p)=>s+=tx(x,-.65,'ABC'[p],'middle',.42));Z.forEach((z,p)=>s+=tx(-.9,z+.14,p+1,'middle',.42));$('bbD').innerHTML=`<svg viewBox="-1.6 -1.4 11 12.4" style="max-height:420px" role="group" aria-label="Denah kolom">${s}</svg>`;
+ $('bbS').innerHTML=`<div><span class="big">${fmt(Ps)} kN</span>beban layan kolom ${nama}</div><div><span class="big">${fmt(A,1)} m²</span>luas tributari per lantai</div><div><span class="big">${fmt(Bs,1)} × ${fmt(Bs,1)} m</span>telapak yang diperlukan</div>`;
+ $('bbT').innerHTML=N.map(n=>`<i style="width:${n[1]/Ps*100}%;background:${n[2]}" title="${n[0]}"></i>`).join('');$('bbL').innerHTML=N.map(n=>`<span><i style="background:${n[2]}"></i>${n[0]} <span class="num">${fmt(n[1])} kN</span></span>`).join('');
+ const s14=1.1*Ps/1.96;$('bbP').innerHTML=Bs>2.4?`<span class="warn">Telapak ${fmt(Bs,1)} m hampir memenuhi jarak antar kolom 3,0 m.</span> Pada tanah selunak ini pertimbangkan pondasi menerus, rakit, atau tiang, dan periksa penurunannya.`:s14>q?`<span class="warn">Telapak model 1,4 m tidak cukup:</span> tekanannya ${fmt(s14)} kN/m², melebihi q izin ${q} kN/m².`:`Telapak model 1,4 m cukup: tekanannya ${fmt(s14)} kN/m², di bawah q izin ${q} kN/m².`;
+ const w=Math.max(Bs,1.4),k=(x,c,f)=>`<rect x="${-x/2}" y="${-x/2}" width="${x}" height="${x}" fill="${f}" stroke="${c}" stroke-width=".03"/>`;
+ $('bbF').innerHTML=`<svg viewBox="-3.6 ${-w/2-.35} 7.2 ${w+.7}" style="max-height:300px" role="img" aria-label="Perbandingan telapak">${k(Bs,'var(--clay)','none').replace('/>',' stroke-dasharray=".1 .06"/>')}${k(1.4,'var(--ink)','var(--room)')}${k(.3,'var(--ink)','var(--ink)')}${tx(w/2+.15,-.05,'Model 1,4 m','start',.17)}${tx(w/2+.15,.2,'Perlu '+fmt(Bs,1)+' m (putus-putus)','start',.17,'style="fill:var(--clay)"')}</svg>`}
+$('bbD').onclick=e=>{const g=e.target.closest('[data-k]');if(g){kb=g.dataset.k.split(',').map(Number);beban()}};$('bbD').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){const g=e.target.closest('[data-k]');if(g){e.preventDefault();kb=g.dataset.k.split(',').map(Number);beban();$('bbD').querySelector(`[data-k="${kb}"]`).focus()}}};
+for(const i of['b1','b2','b3'])$(i).oninput=beban;beban();
+/* ===== Kerusakan ===== */
+const mr='#e0261c',cr=(...p)=>`<polyline points="${p.map(a=>a[0]+','+-a[1]).join(' ')}" fill="none" stroke="${mr}" stroke-width=".07" stroke-linejoin="round"/>`,pan=(a,b,c,d,w=mr)=>{const t=Math.atan2(-(d-b),c-a),p=o=>`${r2(c+.38*Math.cos(t+o))},${r2(-d+.38*Math.sin(t+o))}`;return ln(a,-b,c,-d,`stroke="${w}" stroke-width=".1"`)+`<polygon points="${c},${-d} ${p(2.7)} ${p(-2.7)}" fill="${w}"/>`},dot=(x,y)=>`<circle cx="${x}" cy="${-y}" r=".17" fill="${mr}"/>`,air='#0a6fa8',al=(...p)=>`<polyline points="${p.map(a=>a[0]+','+-a[1]).join(' ')}" fill="none" stroke="${air}" stroke-width=".09" class="fl"/>`;
+const AN=[
+['Penurunan tidak seragam',()=>pan(8.6,-.6,8.6,-1.6)+cr([5,.4],[5.6,1.1],[6.1,1.5],[7.1,2.6])+cr([5.2,3.9],[5.9,4.7],[6.4,5.1],[7.2,6])+cr([4.8,1.4],[5.3,2],[5.8,2.7])+tx(4,2.55,'Kolom kanan turun, dinding retak miring 45°','middle',.36,'style=\"fill:#fff\"'),'Tanah di bawah satu kolom lebih lunak, timbunan baru, atau pohon besar menyerap air tanah.','Retak miring sekitar 45° naik ke arah bagian yang turun, pintu macet, lantai miring.','Selidiki tanah di beberapa titik, samakan tekanan tiap telapak, ikat dengan sloof yang kaku.'],
+['Lantai lunak saat gempa',()=>pan(-1.7,3.4,-.4,3.4)+pan(-1.7,6.6,-.4,6.6)+[0,4.5,8].map(x=>dot(x,.15)+dot(x,3)+`<path d="M${x} 0C${x} -1.3 ${x+.7} -1.8 ${x+.7} -3.1" stroke="${mr}" stroke-width=".07" fill="none" stroke-dasharray=".2 .12"/>`).join('')+tx(4,2.55,'Sendi terbentuk di ujung kolom lantai 1','middle',.36,'style=\"fill:#fff\"'),'Lantai 1 terbuka untuk garasi atau toko sedangkan lantai 2 penuh dinding, sehingga goyangan terkumpul di lantai 1.','Beton terkelupas di kepala dan kaki kolom lantai 1, rumah condong searah.','Sebar dinding merata, rapatkan sengkang di ujung kolom, buat kolom lebih kuat daripada balok.'],
+['Rembesan naik dari tanah',()=>[0,4.5,8].map(x=>`<rect x="${x-.45}" y="-1.05" width=".9" height="1.05" fill="${air}" opacity=".45"/>`+al([x-.25,-.9],[x-.25,.8])+al([x+.25,-.9],[x+.25,.8])).join('')+tx(4,2.55,'Air naik lewat pori bata sampai sekitar 1 m','middle',.36,'style=\"fill:#fff\"'),'Tidak ada lapisan kedap di antara sloof dan bata, atau halaman lebih tinggi daripada lantai.','Cat menggelembung dan garam putih di bagian bawah dinding.','Pasang trasraam dengan adukan kedap air, lapisi sisi atas sloof, jaga muka tanah di bawah lantai.'],
+['Bocor atap',()=>al([4,9],[4,6.45])+al([-.95,6.3],[-.12,5.6],[-.12,3.6])+`<ellipse cx="4" cy="-6.4" rx=".7" ry=".12" fill="${air}"/><circle cx="4" cy="-9.2" r=".32" fill="none" stroke="${mr}" stroke-width=".08"/><circle cx="-.98" cy="-6.35" r=".32" fill="none" stroke="${mr}" stroke-width=".08"/>`+tx(4,2.55,'Titik lemah: bubungan dan talang','middle',.36,'style=\"fill:#fff\"'),'Adukan nok retak, genteng bergeser, talang tersumbat atau terlalu kecil.','Noda cokelat di plafon, cat dinding atas mengelupas setelah hujan.','Bersihkan talang sebelum musim hujan, ganti adukan nok, periksa genteng setelah angin kencang.'],
+['Retak dan karat balok',()=>[1.7,2.1,2.5,2.9].map((x,i)=>cr([x,3.1],[x+.03,3.3+(i%3?.08:0)])).join('')+cr([5.9,3.38],[5.93,3.5])+[1.5,2.3,3.1].map(x=>dot(x,3.12)).join('')+`<rect x="1.2" y="-3.16" width="2.2" height=".1" fill="#8a3a12"/>`+tx(4,2.55,'Tarik di sisi bawah tengah bentang','middle',.36,'style="fill:#fff"'),'Selimut beton tipis, beton keropos, perancah dibongkar terlalu dini, atau beban melebihi rencana.','Retak tegak di sisi bawah tengah bentang, noda karat, selimut beton lepas.','Pakai pengganjal selimut beton, padatkan dengan penggetar, tunggu umur beton sebelum bongkar perancah.'],
+['Retak rambut plester',()=>[[1,1],[2.4,1.7],[5.4,1.2],[6.8,1.8],[1.3,4.7],[3,5.4],[5.6,5],[7,4.6]].map(([x,y])=>`<path d="M${x} ${-y}l.3 .25l.35 -.15l.3 .3M${x+.3} ${-y+.25}l-.1 .35M${x+.65} ${-y+.1}l.1 -.35" fill="none" stroke="${mr}" stroke-width=".045"/>`).join('')+tx(4,2.55,'Pola acak, hanya di lapisan plester','middle',.36,'style=\"fill:#fff\"'),'Plester terlalu cepat kering, terlalu tebal, atau adukan terlalu kaya semen.','Garis halus berpola acak, lebar kurang dari 1 mm dan tidak bertambah.','Basahi bata sebelum diplester, rawat basah, tunggu kering sebelum mengaci dan mengecat.']];
+function anc(i){$('am').innerHTML=AN.map((a,k)=>`<button data-i="${k}" class="${k==i?'on':''}">${a[0]}</button>`).join('');const a=AN[i];$('svC').innerHTML=`<svg viewBox="-2.3 -10 13 12.9" role="img" aria-label="${a[0]}"><g opacity=".8">${iris('z',9.4)}</g>${a[1]()}</svg>`;$('at').innerHTML=`<h3>Sebab</h3><p>${a[2]}</p><h3>Tanda di lapangan</h3><p>${a[3]}</p><h3>Pencegahan</h3><p>${a[4]}</p>`+(i<2?'<p class="soft">Retak yang melebar dari waktu ke waktu, atau retak pada kolom dan balok, perlu diperiksa ahli struktur.</p>':'')}
+$('am').onclick=e=>e.target.dataset.i&&anc(+e.target.dataset.i);anc(0);
+/* ===== Tab Jadwal ===== */
+const PX=26,RH=42,HH=46;
+function bulan(x,y){let s='',m0=-1;for(let w=0;w<H.W;w++){const d=new Date(H.w0+w*7*D1),m=d.getUTCMonth();if(m!=m0){s+=`<text x="${x+w*PX+3}" y="${y}" font-weight="600">${BL[m]}</text>`;m0=m}}return s}
+function jadwal(){const c0=innerWidth<=700?150:260,c=[c0,62,136,74,74,54],x0=c.reduce((a,b)=>a+b),W=H.W*PX,gx=t=>x0+(t-H.w0)/D1/7*PX,cols=`grid-template-columns:${c.map(v=>v+'px').join(' ')} ${W+10}px`;
+ let h=`<div class="gr h" style="${cols}"><div class="nm" style="height:45px">Kegiatan</div><div>Durasi</div><div>Pendahulu</div><div>Mulai</div><div>Selesai</div><div>Float</div><div></div></div>`;
+ K0.forEach((k,i)=>{h+=`<div class="gr${H.fl[i]?'':' kr'}" style="${cols}"><div class="nm"><span class="num">${i+1}</span>${k[0]}</div><div><input type="number" id="d${i}" min="1" max="200" value="${J.d[i]}" aria-label="Durasi ${k[0]}"></div><div><input type="text" id="p${i}" value="${esc(J.p[i])}" aria-label="Pendahulu ${k[0]}"></div><div>${td(H.hari[H.ES[i]])}</div><div>${td(H.hari[H.EF[i]-1])}</div><div class="num">${H.fl[i]}</div><div></div></div>`});
+ let s=bulan(0,16);for(let w=0;w<H.W;w++)s+=`<text x="${w*PX+PX/2}" y="36" text-anchor="middle" style="fill:var(--soft)">${w+1}</text><line x1="${w*PX}" x2="${w*PX}" y1="24" y2="${HH+K0.length*RH}" stroke="var(--line)"/>`;
+ if(J.lb0&&J.lb1&&tgl(J.lb1)>=tgl(J.lb0)){const a=cl(gx(tgl(J.lb0))-x0,0,W),b=cl(gx(tgl(J.lb1)+D1)-x0,0,W);if(b>a)s+=`<rect x="${a}" y="${HH}" width="${b-a}" height="${K0.length*RH}" fill="var(--sky)" opacity=".7"/>`}
+ const Y=i=>HH+i*RH+RH/2,xs=i=>gx(H.hari[H.ES[i]])-x0,xe=i=>gx(H.hari[H.EF[i]-1]+D1)-x0;
+ H.pr.forEach((q,i)=>q.forEach(r=>{const a=r.t=='SS'?xs(r.k):xe(r.k),b=r.t=='FF'?xe(i):xs(i),k=!H.fl[i]&&!H.fl[r.k]&&(r.t=='FS'?H.EF[r.k]+r.g==H.ES[i]:r.t=='SS'?H.ES[r.k]+r.g==H.ES[i]:H.EF[r.k]+r.g==H.EF[i]),up=i<r.k?-1:1,m=r.t=='SS'?a+3:Math.max(a+3,Math.min(b+4,a+8)),ye=Y(i)-9*up;s+=`<path d="M${m} ${Y(r.k)+8*up}V${ye-5*up}H${b+4}V${ye}" fill="none" stroke="${k?'var(--clay)':'var(--soft)'}" stroke-width="${k?1.6:1}" opacity="${k?1:.55}"/>`}));
+ K0.forEach((k,i)=>{const kr=!H.fl[i],lf=gx(H.hari[H.LF[i]-1]+D1)-x0;if(!kr)s+=`<rect x="${xs(i)}" y="${Y(i)-2}" width="${Math.max(0,lf-xs(i))}" height="4" rx="2" fill="var(--air)" opacity=".4"/>`;s+=`<rect x="${xs(i)}" y="${Y(i)-9}" width="${xe(i)-xs(i)}" height="18" rx="4" fill="var(--${kr?'clay':'air'})"/>`});
+ const f=document.activeElement?.id,sl=$('gantt').scrollLeft;$('gantt').innerHTML=`<div class="gt">${h}<svg style="left:${x0}px;top:0" width="${W+10}" height="${HH+K0.length*RH}" aria-hidden="true">${s}</svg></div>`;$('gantt').scrollLeft=sl;if(f&&/^[dp]\d/.test(f))$(f)?.focus();
+ const sel=H.hari[H.T-1];$('jS').innerHTML=`<div><span class="big">${H.T} hari</span>kerja, atau ${H.W} minggu kalender</div><div><span class="big">${td(sel,1)}</span>rencana selesai</div><div><span class="big">${H.fl.filter(x=>!x).length} dari ${K0.length}</span>kegiatan kritis</div><div><span class="big">Rp ${fmt(H.tot/1e6)} juta</span>biaya contoh</div>`;
+ for(const k of['mulai','hk','lb0','lb1'])$(k).value=J[k]}
+function ganti(f){const lama=structuredClone(J);f();if(ulang()){simpan();segar()}else{const msg=$('err').textContent;J=lama;ulang();$('err').textContent=msg}}
+const segar=()=>{jadwal();kurva()};
+$('gantt').addEventListener('change',e=>{const m=/^([dp])(\d+)$/.exec(e.target.id);if(!m)return;const i=+m[2];ganti(()=>{if(m[1]=='d'){J.d[i]=cl(Math.round(+e.target.value)||1,1,200)}else J.p[i]=e.target.value.trim()});if(m[1]=='d')$('d'+i).value=J.d[i]});
+for(const k of['mulai','hk','lb0','lb1'])$(k).onchange=e=>{const v=e.target.value;if(k=='mulai'&&!v){e.target.value=J.mulai;return}ganti(()=>J[k]=k=='hk'?+v:v)};
+$('jreset').onclick=()=>{ganti(()=>{const a=AWAL();for(const k of['mulai','hk','lb0','lb1','d','p'])J[k]=a[k]})};
+function salin(b,rows){const t=b.textContent;navigator.clipboard.writeText(rows.map(r=>r.join('\t')).join('\n')).then(()=>b.textContent='Tersalin',()=>b.textContent='Gagal menyalin').finally(()=>setTimeout(()=>b.textContent=t,1600))}
+const koma=(v,d=2)=>v.toFixed(d).replace('.',',');
+$('jcopy').onclick=e=>salin(e.target,[['No','Kegiatan','Durasi (hari kerja)','Pendahulu','Mulai','Selesai','Float total','Kritis'],...K0.map((k,i)=>[i+1,k[0],J.d[i],J.p[i],iso(H.hari[H.ES[i]]),iso(H.hari[H.EF[i]-1]),H.fl[i],H.fl[i]?'':'Ya'])]);
+/* ===== Tab Kurva S ===== */
+const isi=()=>{let n=0;J.real.forEach((v,i)=>{if(v!=null&&v!=='')n=i+1});return n},rl=w=>{for(let i=w-1;i>=0;i--)if(J.real[i]!=null)return J.real[i];return 0};
+function angka(){const w=cl(J.mst,1,H.W),pv=H.PV[w-1],ada_=isi()>0,ev=ada_?rl(w):null,dv=ada_?ev-pv:null;let es=null;if(ada_&&ev>0){let i=0;while(i<H.W&&H.PV[i]<ev-1e-9)i++;const a=i?H.PV[i-1]:0;es=i>=H.W?H.W:i+(H.PV[i]>a?(ev-a)/(H.PV[i]-a):1)}
+ const spi=ada_&&pv?ev/pv:null,spt=es?es/w:null,krit=ada_&&(pv<=70?dv<-10:dv<-5);return{w,pv,ev,dv,spi,krit,sel:ev>=100?w:spt?H.W/spt:null}}
+function kurva(){const a=angka(),jt=v=>'Rp '+fmt(v/1e6)+' juta';$('mst').max=H.W;$('mst').value=a.w;$('bLate').classList.toggle('on',J.late);
+ $('kJ').textContent=a.ev==null?'Kurva S rencana':a.krit?`Terlambat ${fmt(-a.dv,1)}% di minggu ${a.w}: kontrak masuk kategori kritis`:Math.abs(a.dv)<.05?`Tepat rencana di minggu ${a.w}`:a.dv<0?`Terlambat ${fmt(-a.dv,1)}% di minggu ${a.w}, belum kritis`:`Lebih cepat ${fmt(a.dv,1)}% di minggu ${a.w}`;
+ $('kP').textContent=a.ev==null?'Isi realisasi mingguan di bawah untuk membandingkannya dengan rencana.':`Batas kritis pada rencana ${a.pv<=70?'0–70% adalah keterlambatan lebih dari 10%':'70–100% adalah keterlambatan lebih dari 5%'}.`;
+ const st=(b,t,c='')=>`<div><span class="big ${c}">${b}</span>${t}</div>`;$('kS').innerHTML=st(fmt(a.pv,1)+'%',`rencana (${jt(a.pv/100*H.tot)})`)+(a.ev==null?'':st(fmt(a.ev,1)+'%',`realisasi (${jt(a.ev/100*H.tot)})`)+st((a.dv>0?'+':'')+fmt(a.dv,1).replace('-','−')+'%','deviasi',a.dv<0?'warn':'')+st(fmt(a.spi,2),'SPI, 1 berarti tepat rencana',a.spi<.995?'warn':'')+(a.sel?st('Minggu '+fmt(Math.ceil(a.sel-1e-9)),`perkiraan selesai, rencana minggu ${H.W}`,a.sel>H.W+.05?'warn':''):''));
+ $('rc').textContent='Kosongkan kotak untuk minggu yang belum berjalan. Data awal minggu 1–10 adalah contoh.'+(J.real.some((v,i)=>v!=null&&i&&v<rl(i))?' Periksa lagi: ada nilai yang lebih kecil daripada minggu sebelumnya, padahal kumulatif tidak boleh turun.':'');
+ const f=document.activeElement?.id,sl=$('ri').scrollLeft;$('ri').innerHTML=Array.from({length:H.W},(_,w)=>`<label for="r_${w}">M${w+1}<input type="number" id="r_${w}" min="0" max="100" step=".1" value="${J.real[w]??''}" ></label>`).join('');$('ri').scrollLeft=sl;if(f&&/^r_/.test(f))$(f)?.focus();
+ gkurva();tabel();
+ $('tB').innerHTML='<tr><th>No</th><th>Kegiatan</th><th class="num">Volume</th><th>Satuan</th><th class="num">Harga satuan (Rp)</th><th class="num">Biaya (Rp)</th><th class="num">Bobot</th></tr>'+K0.map((k,i)=>`<tr><td class="num" style="text-align:left">${i+1}</td><td>${k[0]}</td><td class="num">${fmt(VK[i],k[3]=='ls'?0:1)}</td><td>${k[3]}</td><td class="num"><input type="number" id="h${i}" min="0" step="1000" value="${J.h[i]}" aria-label="Harga satuan ${k[0]}"></td><td class="num">${fmt(Math.round(H.biaya[i]/1e3)*1e3)}</td><td class="num">${fmt(H.b[i],2)}%</td></tr>`).join('')+`<tr><th></th><th>Jumlah</th><th></th><th></th><th></th><th class="num">${fmt(Math.round(H.tot/1e3)*1e3)}</th><th class="num">100,00%</th></tr>`}
+let GX;function gkurva(){const v=$('ksv'),Wd=v.clientWidth;if(!Wd)return;const Ht=400,L=44,Rr=14,T=16,Bt=44,w=Wd-L-Rr,h=Ht-T-Bt,a=angka(),x=k=>L+k/H.W*w,y=p=>T+h-p/100*h,ln_=A=>'M'+[[0,0],...A.map((p,i)=>[i+1,p])].map(p=>x(p[0]).toFixed(1)+' '+y(p[1]).toFixed(1)).join('L');GX={x,L,w};
+ let s='';for(let p=0;p<=100;p+=20)s+=`<line x1="${L}" x2="${Wd-Rr}" y1="${y(p)}" y2="${y(p)}" stroke="var(--line)"/><text x="${L-8}" y="${y(p)+4}" text-anchor="end" font-size="13">${p}%</text>`;
+ const st=Math.max(1,Math.ceil(H.W/(w/34)));for(let k=st;k<=H.W;k+=st)s+=`<text x="${x(k)}" y="${Ht-Bt+19}" text-anchor="middle" font-size="13">${k}</text>`;s+=`<text x="${L+w/2}" y="${Ht-5}" text-anchor="middle" font-size="13">Akhir minggu ke-</text>`;
+ if(J.late){const f=H.PV.map((p,i)=>[i+1,p]),b=H.PL.map((p,i)=>[i+1,p]).reverse();s+=`<path d="M${x(0)} ${y(0)}L${[...f,...b].map(p=>x(p[0]).toFixed(1)+' '+y(p[1]).toFixed(1)).join('L')}Z" fill="var(--air)" opacity=".16"/><path d="${ln_(H.PL)}" fill="none" stroke="var(--air)" stroke-width="1.5" stroke-dasharray="5 4"/>`;const k=Math.round(H.W*.66);s+=`<text x="${x(k)+10}" y="${y(H.PL[k-1])+18}" font-size="13">Paling lambat</text>`}
+ s+=`<line x1="${x(a.w)}" x2="${x(a.w)}" y1="${T}" y2="${T+h}" stroke="var(--ink)" stroke-dasharray="3 3"/><path d="${ln_(H.PV)}" fill="none" stroke="var(--air)" stroke-width="3" stroke-linejoin="round"/>`;
+ const n=Math.min(isi(),H.W);if(n){const A=Array.from({length:n},(_,i)=>rl(i+1));s+=`<path d="${ln_(A)}" fill="none" stroke="var(--clay)" stroke-width="3" stroke-linejoin="round"/>`+A.map((p,i)=>`<circle cx="${x(i+1)}" cy="${y(p)}" r="4" fill="var(--clay)" stroke="var(--bg)" stroke-width="1.5"/>`).join('')+`<text x="${x(n)+10}" y="${y(A[n-1])+16}" font-size="14" font-weight="600" style="fill:var(--clay)">Realisasi</text>`}
+ const k=Math.round(H.W*.55);s+=`<text x="${x(k)-10}" y="${y(H.PV[k-1])-8}" text-anchor="end" font-size="14" font-weight="600" style="fill:var(--air)">Rencana</text><line id="hx" y1="${T}" y2="${T+h}" stroke="var(--soft)" visibility="hidden"/>`;v.setAttribute('viewBox',`0 0 ${Wd} ${Ht}`);v.innerHTML=s}
+const rk=new ResizeObserver(gkurva);rk.observe($('ks'));
+$('ksv').onpointermove=e=>{if(!GX)return;const r=$('ksv').getBoundingClientRect(),k=cl(Math.round((e.clientX-r.left-GX.L)/GX.w*H.W),1,H.W),X_=GX.x(k),t=$('tip');$('hx')?.setAttribute('x1',X_);$('hx')?.setAttribute('x2',X_);$('hx')?.setAttribute('visibility','visible');t.hidden=false;const ev=k<=isi()?rl(k):null;t.innerHTML=`<b>Minggu ${k}</b>, s.d. ${td(H.w0+k*7*D1-D1,1)}<br>Rencana ${fmt(H.PV[k-1],1)}%${ev==null?'':`<br>Realisasi ${fmt(ev,1)}%<br>Deviasi ${fmt(ev-H.PV[k-1],1)}%`}`;t.style.left=cl(X_+12,0,r.width-t.offsetWidth-4)-(X_+12+t.offsetWidth>r.width?0:0)+'px';t.style.top='24px';if(X_+12+t.offsetWidth>r.width)t.style.left=X_-t.offsetWidth-12+'px'};$('ksv').onpointerleave=()=>{$('tip').hidden=true;$('hx')?.setAttribute('visibility','hidden')};
+/* tabel time schedule klasik: batang mingguan, bobot, dan kurva di atasnya */
+function tabel(){const c=40,x0=330,rh=26,n=K0.length,top=48,Wt=x0+H.W*c+50,yb=top+n*rh,Hh=yb+rh*4+6,xw=w=>x0+w*c;
+ let s=`<text x="8" y="30" font-weight="600">No</text><text x="36" y="30" font-weight="600">Uraian pekerjaan</text><text x="${x0-8}" y="30" text-anchor="end" font-weight="600">Bobot %</text>`,m0=-1;
+ for(let w=0;w<H.W;w++){const m=new Date(H.w0+w*7*D1).getUTCMonth();if(m!=m0){s+=`<text x="${xw(w)+4}" y="16" font-weight="600">${BL[m]}</text>`;m0=m}s+=`<text x="${xw(w)+c/2}" y="36" text-anchor="middle">${w+1}</text>`}
+ K0.forEach((k,i)=>{const y=top+i*rh;s+=`<text x="8" y="${y+17}">${i+1}</text><text x="36" y="${y+17}">${k[0]}</text><text x="${x0-8}" y="${y+17}" text-anchor="end">${fmt(H.b[i],2)}</text>`;H.sel[i].forEach((v,w)=>{if(v>0)s+=`<rect x="${xw(w)}" y="${y+3}" width="${c}" height="${rh-6}" fill="var(--sky)"/><text x="${xw(w)+c/2}" y="${y+17}" text-anchor="middle" style="font-size:11px">${fmt(v,2)}</text>`})});
+ for(let i=0;i<=n+4;i++)s+=`<line x1="0" x2="${xw(H.W)}" y1="${top+i*rh}" y2="${top+i*rh}" stroke="var(--line)"/>`;for(let w=0;w<=H.W;w++)s+=`<line x1="${xw(w)}" x2="${xw(w)}" y1="22" y2="${yb+4*rh}" stroke="var(--line)"/>`;
+ const N=isi(),bar=(j,t,f,st='')=>{const y=yb+j*rh+17;s+=`<text x="36" y="${y}" font-weight="600" ${st}>${t}</text>`;for(let w=0;w<H.W;w++){const v=f(w);if(v!=null)s+=`<text x="${xw(w)+c/2}" y="${y}" text-anchor="middle" style="font-size:11px" ${v<0&&j==3?'fill="var(--clay)"':''}>${fmt(v,j==0?2:1)}</text>`}};
+ bar(0,'Rencana mingguan (%)',w=>H.PV[w]-(w?H.PV[w-1]:0));bar(1,'Rencana kumulatif (%)',w=>H.PV[w]);bar(2,'Realisasi kumulatif (%)',w=>w<N?rl(w+1):null);bar(3,'Deviasi (%)',w=>w<N?rl(w+1)-H.PV[w]:null);
+ const y=p=>yb-p/100*(n*rh),pt=A=>'M'+[[0,0],...A.map((p,i)=>[i+1,p])].map(p=>xw(p[0])+' '+y(p[1]).toFixed(1)).join('L');s+=`<path d="${pt(H.PV)}" fill="none" stroke="var(--air)" stroke-width="3"/>`;if(N)s+=`<path d="${pt(Array.from({length:Math.min(N,H.W)},(_,i)=>rl(i+1)))}" fill="none" stroke="var(--clay)" stroke-width="3"/>`;for(const p of[0,25,50,75,100])s+=`<text x="${xw(H.W)+6}" y="${y(p)+(p==100?12:4)}">${p}%</text>`;
+ $('ts').innerHTML=`<svg width="${Wt}" height="${Hh}" viewBox="0 0 ${Wt} ${Hh}">${s}</svg>`}
+$('ri').addEventListener('change',e=>{const m=/^r_(\d+)$/.exec(e.target.id);if(!m)return;const i=+m[1],v=e.target.value;while(J.real.length<=i)J.real.push(null);J.real[i]=v===''?null:cl(+v,0,100);J.mst=Math.max(1,isi());simpan();kurva()});
+$('mst').onchange=e=>{J.mst=cl(Math.round(+e.target.value)||1,1,H.W);simpan();kurva()};$('bLate').onclick=()=>{J.late=!J.late;simpan();kurva()};$('rKosong').onclick=()=>{J.real=[];simpan();kurva()};
+$('tB').addEventListener('change',e=>{const m=/^h(\d+)$/.exec(e.target.id);if(m)ganti(()=>J.h[m[1]]=Math.max(0,+e.target.value||0))});
+$('kcopy').onclick=e=>{const N=isi();salin(e.target,[['No','Uraian','Bobot %',...H.PV.map((_,w)=>'M'+(w+1))],...K0.map((k,i)=>[i+1,k[0],koma(H.b[i]),...H.sel[i].map(v=>v?koma(v):'')]),['','Rencana kumulatif','',...H.PV.map(v=>koma(v))],['','Realisasi kumulatif','',...H.PV.map((_,w)=>w<N?koma(rl(w+1)):'')]])};
+jadwal();kurva();simpan();
+/* ===== Kamus ===== */
+function kamus(){const q=$('cari').value.trim().toLowerCase(),a=P.filter(p=>(p.n+p.en+p.f).toLowerCase().includes(q));$('kam').innerHTML=a.map(p=>`<article><h3>${p.n}</h3><p class="soft" lang="en">${p.en}</p><p>${p.f}</p><button data-id="${p.id}">Lihat di 3D</button></article>`).join('')||'<p>Istilah tidak ditemukan. Coba kata lain.</p>'}
+$('cari').oninput=kamus;kamus();$('kam').onclick=e=>{if(e.target.dataset.id){want=e.target.dataset.id;location.hash='jelajah'}};
+/* ===== Gambar A3 ===== */
+let gk=2;$('gsel').innerHTML=LBR.map((l,i)=>`<option value="${i}">${l[0]}  ${l[1]}</option>`).join('');
+function lembar(k){gk=cl(k,0,LBR.length-1);$('gsel').value=gk;$('gp').disabled=!gk;$('gx').disabled=gk==LBR.length-1;$('gi').alt=LBR[gk].join(' ');$('gi').src='gambar/'+String(gk+1).padStart(2,'0')+'.webp'}
+$('gsel').onchange=e=>lembar(+e.target.value);$('gp').onclick=()=>lembar(gk-1);$('gx').onclick=()=>lembar(gk+1);
+$('gi').onclick=e=>{const b=$('gb'),r=$('gi').getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,z=b.classList.toggle('z');if(z){b.scrollLeft=x*2480-b.clientWidth/2;b.scrollTop=y*1753-b.clientHeight/2}};
+$('gb').onkeydown=e=>{if($('gb').classList.contains('z'))return;if(e.key=='ArrowRight')lembar(gk+1);if(e.key=='ArrowLeft')lembar(gk-1)};
+(async()=>{let u=null;try{u=await window.claude?.use?.('downloads')}catch(e){}if(!u)return;for(const[b,f,n]of[['gpdf','gambar/gambar.pdf','DED Rumah Tinggal 2 Lantai A3.pdf'],['gdxf','gambar/gambar.dxf','DED Rumah Tinggal 2 Lantai A3.dxf']]){$(b).hidden=false;$(b).onclick=async()=>{$('gst').textContent='Menyiapkan berkas…';try{const r=await fetch(f);if(!r.ok)throw 0;await u.save({filename:n,data:await r.blob()});$('gst').textContent=''}catch(e){$('gst').textContent='Unduhan dibatalkan atau gagal. Silakan coba lagi.'}}}})();
+/* ===== Video pengantar ===== */
+const vid=$('vid');$('bab').innerHTML=BAB.map(([t,n],i)=>`<li><button data-i="${i}"><span class="num">${t/60|0}:${String(t%60|0).padStart(2,'0')}</span>${n}</button></li>`).join('');
+$('bab').onclick=e=>{const b=e.target.closest('button');if(!b)return;vid.currentTime=BAB[b.dataset.i][0];vid.play().catch(()=>{})};
+vid.ontimeupdate=()=>{const k=vid.currentTime||!vid.paused?BAB.findLastIndex(b=>b[0]<=vid.currentTime+.2):-1;document.querySelectorAll('#bab button').forEach((b,i)=>b.classList.toggle('on',i==k))};
+vid.onerror=()=>$('vgagal').hidden=false;
+/* ===== Navigasi ===== */
+const T3=['jelajah','bangun','kuis'];
+function buka(){const h=location.hash.slice(1),v=T3.includes(h)||document.querySelector(`[data-s="${CSS.escape(h)}"]`)?h:'video',d3=T3.includes(v);S.mode=v;henti();if(v!='video')vid.pause();
+ document.querySelectorAll('nav a').forEach(a=>{const o=a.hash=='#'+v;a.classList.toggle('on',o);if(o){a.setAttribute('aria-current','page');a.parentNode.scrollLeft=a.offsetLeft-60}else a.removeAttribute('aria-current')});
+ $('tiga').hidden=!d3;document.querySelectorAll('[data-p]').forEach(e=>e.hidden=e.dataset.p!=v);document.querySelectorAll('[data-s]').forEach(e=>e.hidden=e.dataset.s!=v);scrollTo(0,0);$('panel').scrollTop=0;
+ if(v=='kurva-s')gkurva();if(v=='gambar'&&!$('gi').getAttribute('src'))lembar(gk);
+ if(d3){resize();S.sel=null;S.ghost=false;S.e=v=='jelajah'?+$('urai').value:0;
+  if(v=='bangun'){minggu(bw||mgT()[5]);fly([17,12,26],[4,2.4,5])}else{S.done=null;S.prog=new Set();S.cut=null;if(v=='jelajah'){ui();kartu();rebuild();if(want){pilih(want);want=null}else fly(...HOME)}else soal()}}}
+addEventListener('hashchange',buka);buka();
+}</script></body></html>
